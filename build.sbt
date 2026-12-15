@@ -4,8 +4,8 @@ import uk.gov.hmrc.DefaultBuildSettings
 
 val appName = "customs-reference-data"
 
-ThisBuild / majorVersion := 0
-ThisBuild / scalaVersion := "3.5.0"
+ThisBuild / majorVersion      := 0
+ThisBuild / scalaVersion      := "3.5.0"
 ThisBuild / scalafmtOnCompile := true
 
 lazy val microservice = Project(appName, file("."))
@@ -24,10 +24,10 @@ lazy val scoverageSettings =
   Seq(
     ScoverageKeys.coverageExcludedPackages := """uk\.gov\.hmrc\.BuildInfo*;.*\.Routes;.*\.testOnly;.*\.RoutesPrefix;.*\.Reverse[^.]*;testonly;config.*""",
     ScoverageKeys.coverageMinimumStmtTotal := 90,
-    ScoverageKeys.coverageExcludedFiles := "<empty>;.*javascript.*;.*json.*;.*Routes.*;",
-    ScoverageKeys.coverageFailOnMinimum := true,
-    ScoverageKeys.coverageHighlighting := true,
-    Test / parallelExecution := false
+    ScoverageKeys.coverageExcludedFiles    := "<empty>;.*javascript.*;.*json.*;.*Routes.*;",
+    ScoverageKeys.coverageFailOnMinimum    := true,
+    ScoverageKeys.coverageHighlighting     := true,
+    Test / parallelExecution               := false
   )
 
 lazy val it = project
