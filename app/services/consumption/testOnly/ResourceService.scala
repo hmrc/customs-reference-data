@@ -29,11 +29,11 @@ class ResourceService @Inject() (env: Environment) {
   def getJson(listName: ListName): Try[JsArray] =
     env
       .resourceAsStream(s"resources/code-lists/$listName.json")
-      .map {
-        inputStream =>
-          val rawData = Source.fromInputStream(inputStream).mkString
-          Json.parse(rawData)
+      .map { inputStream =>
+        val rawData = Source.fromInputStream(inputStream).mkString
+        Json.parse(rawData)
       }
       .map(_.validate[JsArray].asTry)
       .getOrElse(Failure(new Exception(s"Could not find code list $listName")))
+
 }

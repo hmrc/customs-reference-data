@@ -28,7 +28,10 @@ import uk.gov.hmrc.http.{Authorization, HeaderCarrier, StringContextOps}
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class CrdlCacheConnector @Inject() (config: AppConfig, http: HttpClientV2)(implicit ec: ExecutionContext, mat: Materializer) {
+class CrdlCacheConnector @Inject() (config: AppConfig, http: HttpClientV2)(
+    implicit ec: ExecutionContext,
+    mat: Materializer
+) {
 
   def get(codeList: CodeList, filterParams: FilterParams)(implicit hc: HeaderCarrier): Future[Source[ByteString, ?]] = {
     val staticParams: Seq[(String, String)] = Seq("phase" -> "P6", "domain" -> "NCTS")
@@ -43,4 +46,5 @@ class CrdlCacheConnector @Inject() (config: AppConfig, http: HttpClientV2)(impli
       .get(url)(hc.copy(authorization = Some(Authorization(config.internalAuthToken))))
       .stream[Source[ByteString, ?]]
   }
+
 }

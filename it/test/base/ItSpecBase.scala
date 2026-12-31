@@ -24,7 +24,14 @@ import org.scalatestplus.mockito.MockitoSugar
 import play.api.inject.guice.GuiceApplicationBuilder
 import uk.gov.hmrc.http.HeaderCarrier
 
-trait ItSpecBase extends AnyFreeSpec with Matchers with OptionValues with ScalaFutures with MockitoSugar with EitherValues with IntegrationPatience {
+trait ItSpecBase
+    extends AnyFreeSpec
+    with Matchers
+    with OptionValues
+    with ScalaFutures
+    with MockitoSugar
+    with EitherValues
+    with IntegrationPatience {
 
   def guiceApplicationBuilder = new GuiceApplicationBuilder()
 

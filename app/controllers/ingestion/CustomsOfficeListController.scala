@@ -31,16 +31,23 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class CustomsOfficeListController @Inject() (
-  cc: ControllerComponents,
-  referenceDataService: ReferenceDataService,
-  schemaValidationService: SchemaValidationService,
-  parseConfig: ReferenceDataControllerParserConfig,
-  override val schemaProvider: CTCUP08Schema,
-  logHeaders: LogHeaders,
-  authenticateEISToken: AuthenticateEISToken,
-  validateAcceptHeader: ValidateAcceptHeader
+    cc: ControllerComponents,
+    referenceDataService: ReferenceDataService,
+    schemaValidationService: SchemaValidationService,
+    parseConfig: ReferenceDataControllerParserConfig,
+    override val schemaProvider: CTCUP08Schema,
+    logHeaders: LogHeaders,
+    authenticateEISToken: AuthenticateEISToken,
+    validateAcceptHeader: ValidateAcceptHeader
 )(implicit ec: ExecutionContext)
-    extends IngestionController(cc, referenceDataService, schemaValidationService, logHeaders, authenticateEISToken, validateAcceptHeader) {
+    extends IngestionController(
+      cc,
+      referenceDataService,
+      schemaValidationService,
+      logHeaders,
+      authenticateEISToken,
+      validateAcceptHeader
+    ) {
 
   override def parseRequestBody(parse: PlayBodyParsers): BodyParser[JsValue] = parseConfig.customsOfficeParser(parse)
 

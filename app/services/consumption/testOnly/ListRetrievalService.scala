@@ -29,20 +29,15 @@ class ListRetrievalService @Inject() (resourceService: ResourceService) {
       case None =>
         resourceService.getJson(codeList.listName)
       case Some(filterParams) =>
-        resourceService.getJson(codeList.listName).map {
-          json =>
-            val filteredValues = json.value.filter {
-              value =>
-                filterParams.parameters.forall {
-                  case (filterParamKey, filterParamValues) =>
-                    val nodes = filterParamKey.split("\\.").tail // removes "data" from path nodes
-                    val values = nodes.tail.foldLeft(value \\ nodes.head) {
-                      case (acc, node) => acc.flatMap(_ \\ node)
-                    }
-                    values.exists(filterParamValues.map(JsString.apply).contains(_))
-                }
+        resourceService.getJson(codeList.listName).map { json =>
+          val filteredValues = json.value.filter { value =>
+            filterParams.parameters.forall { case (filterParamKey, filterParamValues) =>
+              val nodes  = filterParamKey.split("\\.").tail // removes "data" from path nodes
+              val values = nodes.tail.foldLeft(value \\ nodes.head) { case (acc, node) => acc.flatMap(_ \\ node) }
+              values.exists(filterParamValues.map(JsString.apply).contains(_))
             }
-            JsArray(filteredValues)
+          }
+          JsArray(filteredValues)
         }
     }
   }.map(_.unescapeXml)

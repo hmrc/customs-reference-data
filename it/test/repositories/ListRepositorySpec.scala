@@ -127,9 +127,27 @@ class ListRepositorySpec
 
         val expiredVersionIds = Seq(v1, v2)
 
-        val gli1 = GenericListItem(ListName("a"), MessageInformation("messageId1", LocalDate.now()), v1, Json.obj(), Instant.now())
-        val gli2 = GenericListItem(ListName("b"), MessageInformation("messageId2", LocalDate.now()), v2, Json.obj(), Instant.now())
-        val gli3 = GenericListItem(ListName("c"), MessageInformation("messageId3", LocalDate.now()), v3, Json.obj(), Instant.now())
+        val gli1 = GenericListItem(
+          ListName("a"),
+          MessageInformation("messageId1", LocalDate.now()),
+          v1,
+          Json.obj(),
+          Instant.now()
+        )
+        val gli2 = GenericListItem(
+          ListName("b"),
+          MessageInformation("messageId2", LocalDate.now()),
+          v2,
+          Json.obj(),
+          Instant.now()
+        )
+        val gli3 = GenericListItem(
+          ListName("c"),
+          MessageInformation("messageId3", LocalDate.now()),
+          v3,
+          Json.obj(),
+          Instant.now()
+        )
 
         seedData(Seq(gli1, gli2, gli3))
 
@@ -141,4 +159,5 @@ class ListRepositorySpec
       }
     }
   }
+
 }

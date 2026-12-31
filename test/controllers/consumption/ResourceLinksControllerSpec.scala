@@ -33,7 +33,11 @@ import services.consumption.ListRetrievalService
 
 import scala.concurrent.Future
 
-class ResourceLinksControllerSpec extends SpecBase with GuiceOneAppPerTest with ScalaCheckPropertyChecks with ModelArbitraryInstances {
+class ResourceLinksControllerSpec
+    extends SpecBase
+    with GuiceOneAppPerTest
+    with ScalaCheckPropertyChecks
+    with ModelArbitraryInstances {
 
   private val mockListRetrievalService = mock[ListRetrievalService]
   private val url                      = "/customs-reference-data/lists"
@@ -48,19 +52,16 @@ class ResourceLinksControllerSpec extends SpecBase with GuiceOneAppPerTest with 
 
     "resourceLinks" - {
 
-      "should return OK and reference data links" in {
+      "should return OK and reference data links" in
+        forAll(arbitrary[ResourceLinks]) { resourceLinks =>
+          when(mockListRetrievalService.getResourceLinks)
+            .thenReturn(Future.successful(Some(resourceLinks)))
 
-        forAll(arbitrary[ResourceLinks]) {
-          resourceLinks =>
-            when(mockListRetrievalService.getResourceLinks)
-              .thenReturn(Future.successful(Some(resourceLinks)))
+          val result = route(app, fakeRequest).get
 
-            val result = route(app, fakeRequest).get
-
-            status(result) mustEqual OK
-            contentType(result).get mustEqual "application/json"
+          status(result) mustEqual OK
+          contentType(result).get mustEqual "application/json"
         }
-      }
 
       "should return 500 when reference data links are unavailable" in {
 

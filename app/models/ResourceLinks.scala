@@ -31,12 +31,10 @@ object ResourceLinks {
   private def linkFormatter(listNames: Seq[ListName]): Map[String, JsObject] = {
 
     def buildUri(listName: Option[String]): String =
-      listName.fold("/customs-reference-data/lists") {
-        name => s"/customs-reference-data/lists/$name"
-      }
+      listName.fold("/customs-reference-data/lists")(name => s"/customs-reference-data/lists/$name")
 
-    val resourceLinks: Seq[(String, JsObject)] = listNames.map {
-      listName => listName.listName -> JsObject(Seq("href" -> JsString(buildUri(Some(listName.listName)))))
+    val resourceLinks: Seq[(String, JsObject)] = listNames.map { listName =>
+      listName.listName -> JsObject(Seq("href" -> JsString(buildUri(Some(listName.listName)))))
     }
 
     Map(

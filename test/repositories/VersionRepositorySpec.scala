@@ -59,4 +59,5 @@ class VersionRepositorySpec extends SpecBase with GuiceOneAppPerSuite with Befor
       )
     }
   }
+
 }

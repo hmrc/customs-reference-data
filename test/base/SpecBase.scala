@@ -33,7 +33,13 @@ import java.util.Base64
 import java.util.concurrent.TimeUnit
 import java.util.zip.GZIPOutputStream
 
-trait SpecBase extends AnyFreeSpec with Matchers with OptionValues with EitherValues with ScalaFutures with MockitoSugar {
+trait SpecBase
+    extends AnyFreeSpec
+    with Matchers
+    with OptionValues
+    with EitherValues
+    with ScalaFutures
+    with MockitoSugar {
 
   implicit val bodyParser: BodyParsers.Default = new BodyParsers.Default(stubPlayBodyParsers(NoMaterializer))
 
@@ -53,6 +59,7 @@ trait SpecBase extends AnyFreeSpec with Matchers with OptionValues with EitherVa
 
     def toEpochMilli: String =
       date.atStartOfDay.atZone(ZoneOffset.UTC).toInstant.toEpochMilli.toString
+
   }
 
   implicit class RichIndexModel(indexModel: IndexModel) {
@@ -68,5 +75,7 @@ trait SpecBase extends AnyFreeSpec with Matchers with OptionValues with EitherVa
         }
       )
     }
+
   }
+
 }

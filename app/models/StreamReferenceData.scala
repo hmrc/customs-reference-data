@@ -39,9 +39,7 @@ case class StreamReferenceData(codeList: CodeList, metaData: MetaData) {
   def nestInJson[A: Writes](filterParams: Option[FilterParams]): Flow[A, ByteString, NotUsed] =
     Flow
       .apply[A]
-      .map(
-        a => ByteString(Json.stringify(Json.toJson(a)))
-      )
+      .map(a => ByteString(Json.stringify(Json.toJson(a))))
       .intersperse(ByteString(jsonFormat(filterParams)), ByteString(","), ByteString("]}"))
 
 }
@@ -50,4 +48,5 @@ object StreamReferenceData {
 
   def apply(codeList: CodeList, metaData: MetaData): StreamReferenceData =
     new StreamReferenceData(codeList, metaData)
+
 }

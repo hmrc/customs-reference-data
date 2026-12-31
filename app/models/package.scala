@@ -29,14 +29,14 @@ package object models {
           case JsArray(values) =>
             JsArray(values.map(rec))
           case JsObject(underlying) =>
-            JsObject(underlying.map {
-              case (key, value) => (key, rec(value))
-            })
+            JsObject(underlying.map { case (key, value) => (key, rec(value)) })
           case value =>
             value
         }
 
       rec(value).as[T]
     }
+
   }
+
 }

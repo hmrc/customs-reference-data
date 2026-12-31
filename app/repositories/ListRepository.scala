@@ -36,8 +36,8 @@ import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class ListRepository @Inject() (
-  mongoComponent: MongoComponent,
-  config: AppConfig
+    mongoComponent: MongoComponent,
+    config: AppConfig
 )(implicit ec: ExecutionContext)
     extends PlayMongoRepository[GenericListItem](
       mongoComponent = mongoComponent,
@@ -49,7 +49,11 @@ class ListRepository @Inject() (
 
   override lazy val requiresTtlIndex: Boolean = false
 
-  def getListByName(listName: ListName, versionId: VersionId, filter: Option[FilterParams]): Source[JsObject, NotUsed] = {
+  def getListByName(
+      listName: ListName,
+      versionId: VersionId,
+      filter: Option[FilterParams]
+  ): Source[JsObject, NotUsed] = {
 
     val standardFilters = Aggregates.filter(
       Filters.and(
@@ -106,6 +110,7 @@ class ListRepository @Inject() (
         case false => Left(MongoError(s"Failed to remove list items with version ID ${versionIds.mkString(", ")}"))
       }
   }
+
 }
 
 object ListRepository {
@@ -123,4 +128,5 @@ object ListRepository {
 
     Seq(listNameAndVersionIdCompoundIndex, versionIdIndex)
   }
+
 }

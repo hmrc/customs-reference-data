@@ -38,4 +38,5 @@ trait JsonSchemaProvider {
       )(
         jsonValidationService.readSchema
       )
+
 }

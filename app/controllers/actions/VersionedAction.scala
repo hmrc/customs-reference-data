@@ -31,8 +31,9 @@ import scala.concurrent.{ExecutionContext, Future}
 @ImplementedBy(classOf[VersionedActionImpl])
 trait VersionedAction extends ActionRefiner[Request, VersionedRequest] with ActionBuilder[VersionedRequest, AnyContent]
 
-class VersionedActionImpl @Inject() (override val parser: BodyParsers.Default, appConfig: AppConfig)(implicit val executionContext: ExecutionContext)
-    extends VersionedAction {
+class VersionedActionImpl @Inject() (override val parser: BodyParsers.Default, appConfig: AppConfig)(
+    implicit val executionContext: ExecutionContext
+) extends VersionedAction {
 
   override protected def refine[A](request: Request[A]): Future[Either[Result, VersionedRequest[A]]] = {
     val pattern = """application/vnd.hmrc.(.*)\+json""".r
@@ -50,4 +51,5 @@ class VersionedActionImpl @Inject() (override val parser: BodyParsers.Default, a
       }
     }
   }
+
 }

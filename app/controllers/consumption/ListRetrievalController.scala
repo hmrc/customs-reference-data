@@ -31,33 +31,32 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class ListRetrievalController @Inject() (
-  cc: ControllerComponents,
-  versionedAction: VersionedAction,
-  listRetrievalService: ListRetrievalService,
-  crdlConnector: CrdlCacheConnector
+    cc: ControllerComponents,
+    versionedAction: VersionedAction,
+    listRetrievalService: ListRetrievalService,
+    crdlConnector: CrdlCacheConnector
 )(implicit ec: ExecutionContext)
     extends BackendController(cc) {
 
   def get(codeList: CodeList, filter: Option[FilterParams]): Action[AnyContent] =
-    versionedAction.async {
-      implicit request =>
-        request.phase match {
-          case Phase5 =>
-            (
-              for {
-                latestVersion <- OptionT(listRetrievalService.getLatestVersion(codeList.listName))
-                streamedList = listRetrievalService.getStreamedList(codeList.listName, latestVersion.versionId, filter)
-                nestJson     = StreamReferenceData(codeList, MetaData(latestVersion))
-              } yield streamedList.via(nestJson.nestInJson(filter))
-            ).value.map {
-              case Some(source) => Ok.sendEntity(HttpEntity.Streamed(source, None, Some("application/json")))
-              case None         => NotFound
-            }
-          case Phase6 =>
-            crdlConnector.get(codeList, filter.getOrElse(FilterParams())).map {
-              source => Ok.sendEntity(HttpEntity.Streamed(source, None, Some("application/json")))
-            }
-        }
+    versionedAction.async { implicit request =>
+      request.phase match {
+        case Phase5 =>
+          (
+            for {
+              latestVersion <- OptionT(listRetrievalService.getLatestVersion(codeList.listName))
+              streamedList = listRetrievalService.getStreamedList(codeList.listName, latestVersion.versionId, filter)
+              nestJson     = StreamReferenceData(codeList, MetaData(latestVersion))
+            } yield streamedList.via(nestJson.nestInJson(filter))
+          ).value.map {
+            case Some(source) => Ok.sendEntity(HttpEntity.Streamed(source, None, Some("application/json")))
+            case None         => NotFound
+          }
+        case Phase6 =>
+          crdlConnector.get(codeList, filter.getOrElse(FilterParams())).map { source =>
+            Ok.sendEntity(HttpEntity.Streamed(source, None, Some("application/json")))
+          }
+      }
     }
 
 }

@@ -28,7 +28,8 @@ import play.api.libs.json.JsResultException
 class ProjectEmbeddedJsonFlow(listName: ListName) extends Logging {
 
   private val supervisionStrategy: Attributes = ActorAttributes.supervisionStrategy {
-    case x: JsResultException if x.errors.map(_._2).exists(_.exists(_.message.contains("""'data' is undefined on object"""))) =>
+    case x: JsResultException
+        if x.errors.map(_._2).exists(_.exists(_.message.contains("""'data' is undefined on object"""))) =>
       logger.error(s"""Error when transforming ${listName.listName}. Expected data item to have "data" field""")
       Supervision.Stop
     case x: JsResultException =>
@@ -39,11 +40,10 @@ class ProjectEmbeddedJsonFlow(listName: ListName) extends Logging {
 
   def project: Flow[JsObject, JsObject, NotUsed] =
     Flow[JsObject]
-      .map {
-        jsObject =>
-          (jsObject \ "data")
-            .as[JsObject]
-            .unescapeXml
+      .map { jsObject =>
+        (jsObject \ "data")
+          .as[JsObject]
+          .unescapeXml
       }
       .withAttributes(supervisionStrategy)
 

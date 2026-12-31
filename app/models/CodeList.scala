@@ -49,6 +49,7 @@ object CodeList {
         case _ =>
           "properties" +: value
       }
+
   }
 
   case object ColDataCodeList extends CodeList {
@@ -61,10 +62,16 @@ object CodeList {
         case Array("countryCodes") =>
           Array("countryCode")
         case Array("roles") =>
-          Array("customsOfficeTimetable", "customsOfficeTimetableLine", "customsOfficeRoleTrafficCompetence", "roleName")
+          Array(
+            "customsOfficeTimetable",
+            "customsOfficeTimetableLine",
+            "customsOfficeRoleTrafficCompetence",
+            "roleName"
+          )
         case _ =>
           value
       }
+
   }
 
   implicit lazy val pathBindable: PathBindable[CodeList] = new PathBindable[CodeList] {
@@ -143,4 +150,5 @@ object CodeList {
     "UnLocodeExtended"                             -> "CL244",
     "XmlErrorCodes"                                -> "CL030"
   )
+
 }

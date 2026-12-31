@@ -41,4 +41,5 @@ class PhaseSpec extends SpecBase {
       phase must not be defined
     }
   }
+
 }

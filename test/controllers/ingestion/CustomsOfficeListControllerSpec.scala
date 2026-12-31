@@ -75,7 +75,8 @@ class CustomsOfficeListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
 
     "returns with an Internal Server Error when the data has been validated but was not processed successfully" in {
       when(mockSchemaValidationService.validate(any(), any())).thenReturn(Right(testJson))
-      when(mockReferenceDataService.insert(eqTo(ColDataFeed), any())).thenReturn(Future.successful(Left(MongoError("error"))))
+      when(mockReferenceDataService.insert(eqTo(ColDataFeed), any()))
+        .thenReturn(Future.successful(Left(MongoError("error"))))
 
       val result = route(app, fakeRequest).value
 
@@ -99,4 +100,5 @@ class CustomsOfficeListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
         bind[SchemaValidationService].toInstance(mockSchemaValidationService)
       )
       .build()
+
 }

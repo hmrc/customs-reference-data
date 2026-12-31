@@ -38,6 +38,7 @@ class VersionedActionSpec extends SpecBase {
 
     def callRefine[A](request: Request[A]): Future[Either[Result, VersionedRequest[A]]] =
       refine(request)
+
   }
 
   private val fakeRequest = FakeRequest(GET, "")
@@ -114,4 +115,5 @@ class VersionedActionSpec extends SpecBase {
       }
     }
   }
+
 }

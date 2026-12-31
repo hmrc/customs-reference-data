@@ -132,4 +132,5 @@ class ReferenceDataListControllerSpec extends IngestionControllerSpec {
       }
     }
   }
+
 }

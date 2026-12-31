@@ -55,12 +55,10 @@ class ApiDataSourceSpec extends SpecBase with ScalaCheckPropertyChecks {
       }
 
       "must read unsuccessfully" - {
-        "when something else" in {
-          forAll(arbitrary[String]) {
-            str =>
-              a[NoSuchElementException] mustBe thrownBy(JsString(str).validate[ApiDataSource])
+        "when something else" in
+          forAll(arbitrary[String]) { str =>
+            a[NoSuchElementException] mustBe thrownBy(JsString(str).validate[ApiDataSource])
           }
-        }
       }
     }
 
@@ -80,4 +78,5 @@ class ApiDataSourceSpec extends SpecBase with ScalaCheckPropertyChecks {
       }
     }
   }
+
 }

@@ -33,15 +33,20 @@ import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 
 class TestListRepository @Inject() (
-  mongoComponent: MongoComponent,
-  config: AppConfig
+    mongoComponent: MongoComponent,
+    config: AppConfig
 ) extends ListRepository(mongoComponent, config) {
 
-  override def getListByName(listName: ListName, versionId: VersionId, filter: Option[FilterParams]): Source[JsObject, NotUsed] =
+  override def getListByName(
+      listName: ListName,
+      versionId: VersionId,
+      filter: Option[FilterParams]
+  ): Source[JsObject, NotUsed] =
     super.getListByName(listName, versionId, filter)
 
   override def insertList(list: GenericList): Future[ListRepositoryWriteResult] = {
     Thread.sleep(1500) // simulate a delay in inserting data
     super.insertList(list)
   }
+
 }

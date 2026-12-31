@@ -76,7 +76,7 @@ class ErrorDetailsSpec extends SpecBase {
         val errorResponse = SchemaValidationError(Seq(errorDetails))
 
         Json.toJsObject(errorResponse) mustEqual Json.obj(
-          "code"    -> "SCHEMA_ERROR",
+          "code" -> "SCHEMA_ERROR",
           "message" -> "The JSON request was not conformant with the schema. Schematic errors are detailed in the errors property below.",
           "errors" -> Json.arr(
             Json.obj(
@@ -101,4 +101,5 @@ class ErrorDetailsSpec extends SpecBase {
       )
     }
   }
+
 }

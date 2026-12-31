@@ -29,9 +29,23 @@ class MessageInformationSpec extends SpecBase with ScalaCheckPropertyChecks with
 
   "MessageInformation" - {
 
-    "must read from json" in {
-      forAll(arbitrary[String], arbitrary[LocalDate]) {
-        (messageId, snapshotDate) =>
+    "must read from json" in
+      forAll(arbitrary[String], arbitrary[LocalDate]) { (messageId, snapshotDate) =>
+        Json
+          .obj(
+            "messageID" -> messageId,
+            "snapshotDate" -> Json.obj(
+              s"$$date" -> Json.obj(
+                s"$$numberLong" -> snapshotDate.toEpochMilli
+              )
+            )
+          )
+          .validate[MessageInformation] mustEqual JsSuccess(MessageInformation(messageId, snapshotDate))
+      }
+
+    "must write to json" in
+      forAll(arbitrary[String], arbitrary[LocalDate]) { (messageId, snapshotDate) =>
+        Json.toJson(MessageInformation(messageId, snapshotDate)) mustEqual
           Json
             .obj(
               "messageID" -> messageId,
@@ -41,24 +55,7 @@ class MessageInformationSpec extends SpecBase with ScalaCheckPropertyChecks with
                 )
               )
             )
-            .validate[MessageInformation] mustEqual JsSuccess(MessageInformation(messageId, snapshotDate))
       }
-    }
-
-    "must write to json" in {
-      forAll(arbitrary[String], arbitrary[LocalDate]) {
-        (messageId, snapshotDate) =>
-          Json.toJson(MessageInformation(messageId, snapshotDate)) mustEqual
-            Json
-              .obj(
-                "messageID" -> messageId,
-                "snapshotDate" -> Json.obj(
-                  s"$$date" -> Json.obj(
-                    s"$$numberLong" -> snapshotDate.toEpochMilli
-                  )
-                )
-              )
-      }
-    }
   }
+
 }

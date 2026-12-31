@@ -66,9 +66,9 @@ trait ModelArbitraryInstances extends JavaTimeGenerators {
 
   implicit def arbitrarySimpleJsObject: Arbitrary[JsObject] = Arbitrary(ModelGenerators.genSimpleJsObject)
 
-  implicit def arbitraryNewGenericListItem(implicit
-    arbJsObject: Arbitrary[JsObject],
-    arbVersionId: Arbitrary[VersionId]
+  implicit def arbitraryNewGenericListItem(
+      implicit arbJsObject: Arbitrary[JsObject],
+      arbVersionId: Arbitrary[VersionId]
   ): Arbitrary[GenericListItem] =
     Arbitrary {
       for {

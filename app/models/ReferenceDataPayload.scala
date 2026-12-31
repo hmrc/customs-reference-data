@@ -39,24 +39,20 @@ class ReferenceDataListsPayload(data: JsObject) extends ReferenceDataPayload {
   private lazy val lists: JsObject = (data \ "lists").get.as[JsObject]
 
   override lazy val listNames: Seq[ListName] = lists.keys
-    .map(
-      list => (lists \ list).as[ListName]
-    )
+    .map(list => (lists \ list).as[ListName])
     .toSeq
 
   override def toIterable(versionId: VersionId, createdOn: Instant): Iterable[GenericList] =
-    lists.values.flatMap {
-      list =>
-        for {
-          listName    <- list.validate[ListName].asOpt
-          listEntries <- (list \ "listEntries").validate[Seq[JsObject]].asOpt
-        } yield GenericList(
-          listName,
-          listEntries.map(
-            data => GenericListItem(listName, messageInformation, versionId, data, createdOn)
-          )
-        )
+    lists.values.flatMap { list =>
+      for {
+        listName    <- list.validate[ListName].asOpt
+        listEntries <- (list \ "listEntries").validate[Seq[JsObject]].asOpt
+      } yield GenericList(
+        listName,
+        listEntries.map(data => GenericListItem(listName, messageInformation, versionId, data, createdOn))
+      )
     }
+
 }
 
 object ReferenceDataListsPayload {

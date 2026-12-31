@@ -27,7 +27,12 @@ import org.scalatest.{BeforeAndAfterAll, OptionValues}
 import org.scalatestplus.scalacheck.ScalaCheckDrivenPropertyChecks
 import play.api.libs.json.{JsObject, Json}
 
-class StreamReferenceDataSpec extends SpecBase with ScalaCheckDrivenPropertyChecks with ModelArbitraryInstances with OptionValues with BeforeAndAfterAll {
+class StreamReferenceDataSpec
+    extends SpecBase
+    with ScalaCheckDrivenPropertyChecks
+    with ModelArbitraryInstances
+    with OptionValues
+    with BeforeAndAfterAll {
 
   implicit lazy val actorSystem: ActorSystem = ActorSystem()
 
@@ -43,9 +48,7 @@ class StreamReferenceDataSpec extends SpecBase with ScalaCheckDrivenPropertyChec
 
       val testFlow = StreamReferenceData(codeList, meta).nestInJson[JsObject](None)
 
-      val source = Source(1 to 5).map(
-        _ => Json.obj("index" -> "value")
-      )
+      val source = Source(1 to 5).map(_ => Json.obj("index" -> "value"))
 
       val streamOutput: Seq[ByteString] = source
         .via(testFlow)
@@ -66,4 +69,5 @@ class StreamReferenceDataSpec extends SpecBase with ScalaCheckDrivenPropertyChec
       (result \ "data").as[Seq[JsObject]] mustEqual Seq.fill(5)(Json.obj("index" -> "value"))
     }
   }
+
 }

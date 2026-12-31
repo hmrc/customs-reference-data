@@ -106,33 +106,33 @@ class ListRetrievalControllerSpec extends V2ControllerSpec {
         response.status mustEqual OK
 
         val expectedJson = Json.parse("""
-            |{
-            |   "_links": {
-            |     "self": {
-            |       "href": "/customs-reference-data/lists/CustomsOffices"
-            |     }
-            |   },
-            |   "meta": {
-            |     "version" : "1",
-            |     "snapshotDate" : "2020-01-01"
-            |   },
-            |   "id": "CustomsOffices",
-            |   "data": [
-            |     {
-            |       "id" : "GB000001",
-            |       "name" : "Customs office 1"
-            |     },
-            |     {
-            |       "id" : "GB000002",
-            |       "name" : "Customs office 2"
-            |     },
-            |     {
-            |       "id" : "GB000003",
-            |       "name" : "Customs office 3"
-            |     }
-            |   ]
-            |}
-            |""".stripMargin)
+                                        |{
+                                        |   "_links": {
+                                        |     "self": {
+                                        |       "href": "/customs-reference-data/lists/CustomsOffices"
+                                        |     }
+                                        |   },
+                                        |   "meta": {
+                                        |     "version" : "1",
+                                        |     "snapshotDate" : "2020-01-01"
+                                        |   },
+                                        |   "id": "CustomsOffices",
+                                        |   "data": [
+                                        |     {
+                                        |       "id" : "GB000001",
+                                        |       "name" : "Customs office 1"
+                                        |     },
+                                        |     {
+                                        |       "id" : "GB000002",
+                                        |       "name" : "Customs office 2"
+                                        |     },
+                                        |     {
+                                        |       "id" : "GB000003",
+                                        |       "name" : "Customs office 3"
+                                        |     }
+                                        |   ]
+                                        |}
+                                        |""".stripMargin)
 
         Json.parse(response.body) mustEqual expectedJson
       }
@@ -152,25 +152,25 @@ class ListRetrievalControllerSpec extends V2ControllerSpec {
         response.status mustEqual OK
 
         val expectedJson = Json.parse("""
-            |{
-            |   "_links": {
-            |     "self": {
-            |       "href": "/customs-reference-data/lists/CustomsOffices?data.id=GB000001"
-            |     }
-            |   },
-            |   "meta": {
-            |     "version" : "1",
-            |     "snapshotDate" : "2020-01-01"
-            |   },
-            |   "id": "CustomsOffices",
-            |   "data": [
-            |     {
-            |       "id" : "GB000001",
-            |       "name" : "Customs office 1"
-            |     }
-            |   ]
-            |}
-            |""".stripMargin)
+                                        |{
+                                        |   "_links": {
+                                        |     "self": {
+                                        |       "href": "/customs-reference-data/lists/CustomsOffices?data.id=GB000001"
+                                        |     }
+                                        |   },
+                                        |   "meta": {
+                                        |     "version" : "1",
+                                        |     "snapshotDate" : "2020-01-01"
+                                        |   },
+                                        |   "id": "CustomsOffices",
+                                        |   "data": [
+                                        |     {
+                                        |       "id" : "GB000001",
+                                        |       "name" : "Customs office 1"
+                                        |     }
+                                        |   ]
+                                        |}
+                                        |""".stripMargin)
 
         Json.parse(response.body) mustEqual expectedJson
       }
@@ -189,30 +189,31 @@ class ListRetrievalControllerSpec extends V2ControllerSpec {
 
         response.status mustEqual OK
 
-        val expectedJson = Json.parse("""
-            |{
-            |   "_links": {
-            |     "self": {
-            |       "href": "/customs-reference-data/lists/CustomsOffices?data.id=GB000001&data.id=GB000002"
-            |     }
-            |   },
-            |   "meta": {
-            |     "version" : "1",
-            |     "snapshotDate" : "2020-01-01"
-            |   },
-            |   "id": "CustomsOffices",
-            |   "data": [
-            |     {
-            |       "id" : "GB000001",
-            |       "name" : "Customs office 1"
-            |     },
-            |     {
-            |       "id" : "GB000002",
-            |       "name" : "Customs office 2"
-            |     }
-            |   ]
-            |}
-            |""".stripMargin)
+        val expectedJson =
+          Json.parse("""
+                       |{
+                       |   "_links": {
+                       |     "self": {
+                       |       "href": "/customs-reference-data/lists/CustomsOffices?data.id=GB000001&data.id=GB000002"
+                       |     }
+                       |   },
+                       |   "meta": {
+                       |     "version" : "1",
+                       |     "snapshotDate" : "2020-01-01"
+                       |   },
+                       |   "id": "CustomsOffices",
+                       |   "data": [
+                       |     {
+                       |       "id" : "GB000001",
+                       |       "name" : "Customs office 1"
+                       |     },
+                       |     {
+                       |       "id" : "GB000002",
+                       |       "name" : "Customs office 2"
+                       |     }
+                       |   ]
+                       |}
+                       |""".stripMargin)
 
         Json.parse(response.body) mustEqual expectedJson
       }
@@ -233,4 +234,5 @@ class ListRetrievalControllerSpec extends V2ControllerSpec {
       }
     }
   }
+
 }

@@ -28,8 +28,9 @@ import scala.concurrent.{ExecutionContext, Future}
 trait ValidateAcceptHeader extends ActionFilter[Request] with ActionBuilder[Request, AnyContent]
 
 @Singleton
-class ValidateAcceptHeaderImpl @Inject() (override val parser: BodyParsers.Default)(implicit val executionContext: ExecutionContext)
-    extends ValidateAcceptHeader
+class ValidateAcceptHeaderImpl @Inject() (override val parser: BodyParsers.Default)(
+    implicit val executionContext: ExecutionContext
+) extends ValidateAcceptHeader
     with Logging {
 
   private val pattern = "application/vnd\\.hmrc\\.2\\.0\\+(gzip|json)".r
@@ -41,4 +42,5 @@ class ValidateAcceptHeaderImpl @Inject() (override val parser: BodyParsers.Defau
         case _                                     => Some(BadRequest)
       }
     }
+
 }

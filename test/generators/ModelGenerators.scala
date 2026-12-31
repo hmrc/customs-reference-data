@@ -36,7 +36,11 @@ trait ModelGenerators {
       value <- genSimpleJsString
     } yield Json.obj(key -> value)
 
-  def genReferenceList(numberOfLists: Int = 5, dataItemsGen: Option[Gen[JsObject]] = None, listNameGen: Option[Gen[String]] = None): Gen[JsObject] =
+  def genReferenceList(
+      numberOfLists: Int = 5,
+      dataItemsGen: Option[Gen[JsObject]] = None,
+      listNameGen: Option[Gen[String]] = None
+  ): Gen[JsObject] =
     for {
       listNames <- listNameGen.getOrElse(stringsWithMaxLength(10))
       listItems <- Gen.listOfN(numberOfLists, dataItemsGen.getOrElse(genSimpleJsObject))
@@ -54,15 +58,16 @@ trait ModelGenerators {
     * @param numberOfListItems
     *   The number of list items to populate the list's listEntries with
     * @param messageInformation
-    *   The metadata for the reference data. This allows the caller to override the default random values and specify their own
+    *   The metadata for the reference data. This allows the caller to override the default random values and specify
+    *   their own
     * @return
     *   A [[play.api.libs.json.JsObject]] that represents a full reference data push
     */
   def genReferenceDataListsJson(
-    numberOfLists: Int = 5,
-    numberOfListItems: Int = 5,
-    messageInformation: Option[Gen[MessageInformation]] = None,
-    dataItemsGen: Option[Gen[JsObject]] = None
+      numberOfLists: Int = 5,
+      numberOfListItems: Int = 5,
+      messageInformation: Option[Gen[MessageInformation]] = None,
+      dataItemsGen: Option[Gen[JsObject]] = None
   ): Gen[JsObject] = {
     import generators.ModelArbitraryInstances.arbitraryMessageInformation
 
@@ -90,17 +95,17 @@ trait ModelGenerators {
   }
 
   def genReferenceDataListsPayload(
-    numberOfLists: Int = 5,
-    numberOfListItems: Int = 5,
-    dataItemsGen: Option[Gen[JsObject]] = None
+      numberOfLists: Int = 5,
+      numberOfListItems: Int = 5,
+      dataItemsGen: Option[Gen[JsObject]] = None
   ): Gen[ReferenceDataListsPayload] =
     genReferenceDataListsJson(numberOfLists, numberOfListItems, dataItemsGen = dataItemsGen)
       .map(ReferenceDataListsPayload(_))
 
   def genCustomsOfficeListsPayload(
-    numberOfLists: Int = 5,
-    numberOfListItems: Int = 5,
-    dataItemsGen: Option[Gen[JsObject]] = None
+      numberOfLists: Int = 5,
+      numberOfListItems: Int = 5,
+      dataItemsGen: Option[Gen[JsObject]] = None
   ): Gen[ReferenceDataListsPayload] =
     genReferenceDataListsJson(numberOfLists, numberOfListItems, dataItemsGen = dataItemsGen)
       .map(ReferenceDataListsPayload(_))

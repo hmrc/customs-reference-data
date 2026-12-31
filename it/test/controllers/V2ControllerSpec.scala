@@ -60,4 +60,5 @@ trait V2ControllerSpec extends ItSpecBase with GuiceOneServerPerSuite with Befor
     dropTestDatabase()
     countDocuments mustEqual 0
   }
+
 }

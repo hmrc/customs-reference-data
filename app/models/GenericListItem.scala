@@ -23,32 +23,28 @@ import uk.gov.hmrc.mongo.play.json.formats.MongoJavatimeFormats
 import java.time.Instant
 
 case class GenericListItem(
-  listName: ListName,
-  messageInformation: MessageInformation,
-  versionId: VersionId,
-  data: JsObject,
-  createdOn: Instant
+    listName: ListName,
+    messageInformation: MessageInformation,
+    versionId: VersionId,
+    data: JsObject,
+    createdOn: Instant
 )
 
 object GenericListItem {
 
-  implicit val writes: OWrites[GenericListItem] = (
-    __.write[ListName] and
-      __.write[MessageInformation] and
-      __.write[VersionId] and
-      (__ \ "data").write[JsObject] and
-      (__ \ "createdOn").write[Instant](MongoJavatimeFormats.instantWrites)
-  )(
-    gl => Tuple.fromProductTyped(gl)
-  )
+  implicit val writes: OWrites[GenericListItem] =
+    __.write[ListName]
+      .and(__.write[MessageInformation])
+      .and(__.write[VersionId])
+      .and((__ \ "data").write[JsObject])
+      .and((__ \ "createdOn").write[Instant](MongoJavatimeFormats.instantWrites))(gl => Tuple.fromProductTyped(gl))
 
-  implicit val reads: Reads[GenericListItem] = (
-    __.read[ListName] and
-      __.read[MessageInformation] and
-      __.read[VersionId] and
-      (__ \ "data").read[JsObject] and
-      (__ \ "createdOn").read[Instant](MongoJavatimeFormats.instantReads)
-  )(GenericListItem.apply)
+  implicit val reads: Reads[GenericListItem] =
+    __.read[ListName]
+      .and(__.read[MessageInformation])
+      .and(__.read[VersionId])
+      .and((__ \ "data").read[JsObject])
+      .and((__ \ "createdOn").read[Instant](MongoJavatimeFormats.instantReads))(GenericListItem.apply)
 
   implicit val format: Format[GenericListItem] = Format(reads, writes)
 }

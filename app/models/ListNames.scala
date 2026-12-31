@@ -25,4 +25,5 @@ object ListNames {
 
   implicit val reads: Reads[ListNames] =
     (__ \ "listNames").read[Seq[ListName]].map(ListNames(_))
+
 }

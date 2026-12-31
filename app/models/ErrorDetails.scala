@@ -29,12 +29,8 @@ sealed trait ErrorDetails {
 object ErrorDetails {
 
   implicit def writes[T <: ErrorDetails]: OWrites[T] =
-    (
-      (__ \ "code").write[String] and
-        (__ \ "message").write[String]
-    )(
-      arg => (arg.code, arg.message)
-    )
+    (__ \ "code").write[String].and((__ \ "message").write[String])(arg => (arg.code, arg.message))
+
 }
 
 sealed trait BadRequestError extends ErrorDetails
@@ -46,28 +42,26 @@ case class InvalidJsonError(message: String) extends BadRequestError {
 case class SchemaValidationError(errors: Seq[SchemaErrorDetails]) extends BadRequestError {
   override val code: String = "SCHEMA_ERROR"
 
-  override val message: String = "The JSON request was not conformant with the schema. Schematic errors are detailed in the errors property below."
+  override val message: String =
+    "The JSON request was not conformant with the schema. Schematic errors are detailed in the errors property below."
+
 }
 
 object SchemaValidationError {
 
   def fromJsonSchemaProblems(problems: Seq[Problem]): SchemaValidationError = {
-    val errors: Seq[SchemaErrorDetails] = problems.map {
-      problem =>
-        SchemaErrorDetails(problem.getMessage(), problem.getPointer())
-    }
+    val errors: Seq[SchemaErrorDetails] =
+      problems.map(problem => SchemaErrorDetails(problem.getMessage(), problem.getPointer()))
 
     new SchemaValidationError(errors)
   }
 
   implicit val writes: OWrites[SchemaValidationError] =
-    (
-      (__ \ "code").write[String] and
-        (__ \ "message").write[String] and
-        (__ \ "errors").write[Seq[SchemaErrorDetails]]
-    )(
-      arg => (arg.code, arg.message, arg.errors)
-    )
+    (__ \ "code")
+      .write[String]
+      .and((__ \ "message").write[String])
+      .and((__ \ "errors").write[Seq[SchemaErrorDetails]])(arg => (arg.code, arg.message, arg.errors))
+
 }
 
 case class OtherError(message: String) extends ErrorDetails {
@@ -91,13 +85,12 @@ object SchemaErrorDetails {
   def apply(message: String, path: String): SchemaErrorDetails =
     new SchemaErrorDetails(message, path)
 
-  implicit val writes: OWrites[SchemaErrorDetails] = (
-    (__ \ "code").write[String] and
-      (__ \ "message").write[String] and
-      (__ \ "path").write[String]
-  )(
-    arg => (arg.code, arg.message, arg.path)
-  )
+  implicit val writes: OWrites[SchemaErrorDetails] =
+    (__ \ "code")
+      .write[String]
+      .and((__ \ "message").write[String])
+      .and((__ \ "path").write[String])(arg => (arg.code, arg.message, arg.path))
+
 }
 
 case class ErrorDetailsException(errorDetails: ErrorDetails) extends Exception

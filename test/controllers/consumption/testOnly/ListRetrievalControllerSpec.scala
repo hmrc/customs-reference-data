@@ -40,7 +40,12 @@ import services.consumption.testOnly.ListRetrievalService
 import scala.concurrent.Future
 import scala.util.{Failure, Success}
 
-class ListRetrievalControllerSpec extends SpecBase with GuiceOneAppPerTest with ScalaCheckPropertyChecks with ModelArbitraryInstances with BeforeAndAfterEach {
+class ListRetrievalControllerSpec
+    extends SpecBase
+    with GuiceOneAppPerTest
+    with ScalaCheckPropertyChecks
+    with ModelArbitraryInstances
+    with BeforeAndAfterEach {
 
   private val mockListRetrievalService = mock[ListRetrievalService]
   private val mockCrdlCacheConnector   = mock[CrdlCacheConnector]
@@ -80,24 +85,25 @@ class ListRetrievalControllerSpec extends SpecBase with GuiceOneAppPerTest with 
 
             val json = Json
               .parse("""
-                |[
-                |  {
-                |    "documentType": "C651",
-                |    "description": "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
-                |  },
-                |  {
-                |    "documentType": "C658",
-                |    "description": "Fallback Document for movements of excise goods under suspension of excise duty, as referred to in Article 9(1) of Commission Delegated Regulation (EU) 2022/1636"
-                |  }
-                |]
-                |""".stripMargin)
+                       |[
+                       |  {
+                       |    "documentType": "C651",
+                       |    "description": "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
+                       |  },
+                       |  {
+                       |    "documentType": "C658",
+                       |    "description": "Fallback Document for movements of excise goods under suspension of excise duty, as referred to in Article 9(1) of Commission Delegated Regulation (EU) 2022/1636"
+                       |  }
+                       |]
+                       |""".stripMargin)
               .as[JsArray]
 
             when(mockListRetrievalService.get(any(), any())).thenReturn(Success(json))
 
             val result = route(app, fakeRequest).get
 
-            val expectedJson = Json.parse("""
+            val expectedJson = Json.parse(
+              """
                 |{
                 |  "data": [
                 |    {
@@ -110,7 +116,8 @@ class ListRetrievalControllerSpec extends SpecBase with GuiceOneAppPerTest with 
                 |    }
                 |  ]
                 |}
-                |""".stripMargin)
+                |""".stripMargin
+            )
 
             status(result) mustEqual OK
             contentAsJson(result) mustEqual expectedJson
@@ -133,13 +140,13 @@ class ListRetrievalControllerSpec extends SpecBase with GuiceOneAppPerTest with 
 
             val json = Json
               .parse("""
-                |[
-                |  {
-                |    "documentType": "C651",
-                |    "description": "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
-                |  }
-                |]
-                |""".stripMargin)
+                       |[
+                       |  {
+                       |    "documentType": "C651",
+                       |    "description": "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
+                       |  }
+                       |]
+                       |""".stripMargin)
               .as[JsArray]
 
             when(mockListRetrievalService.get(any(), any())).thenReturn(Success(json))
@@ -148,15 +155,15 @@ class ListRetrievalControllerSpec extends SpecBase with GuiceOneAppPerTest with 
 
             val expectedJson = Json
               .parse("""
-                |{
-                |  "data": [
-                |    {
-                |      "documentType": "C651",
-                |      "description": "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
-                |    }
-                |  ]
-                |}
-                |""".stripMargin)
+                       |{
+                       |  "data": [
+                       |    {
+                       |      "documentType": "C651",
+                       |      "description": "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
+                       |    }
+                       |  ]
+                       |}
+                       |""".stripMargin)
 
             status(result) mustEqual OK
             contentAsJson(result) mustEqual expectedJson
@@ -203,7 +210,8 @@ class ListRetrievalControllerSpec extends SpecBase with GuiceOneAppPerTest with 
             val fakeRequest = FakeRequest(GET, url)
               .withHeaders(ACCEPT -> "application/vnd.hmrc.2.0+json")
 
-            val json = Json.parse("""
+            val json = Json.parse(
+              """
                 |[
                 |  {
                 |    "key": "C651",
@@ -214,7 +222,8 @@ class ListRetrievalControllerSpec extends SpecBase with GuiceOneAppPerTest with 
                 |    "value": "Fallback Document for movements of excise goods under suspension of excise duty, as referred to in Article 9(1) of Commission Delegated Regulation (EU) 2022/1636"
                 |  }
                 |]
-                |""".stripMargin)
+                |""".stripMargin
+            )
 
             val source: Source[ByteString, ?] = Source.single(ByteString(Json.stringify(json)))
 
@@ -243,14 +252,16 @@ class ListRetrievalControllerSpec extends SpecBase with GuiceOneAppPerTest with 
             val fakeRequest = FakeRequest(GET, url)
               .withHeaders(ACCEPT -> "application/vnd.hmrc.2.0+json")
 
-            val json = Json.parse("""
+            val json = Json.parse(
+              """
                 |[
                 |  {
                 |    "key": "C651",
                 |    "value": "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
                 |  }
                 |]
-                |""".stripMargin)
+                |""".stripMargin
+            )
 
             val source: Source[ByteString, ?] = Source.single(ByteString(Json.stringify(json)))
 
@@ -268,4 +279,5 @@ class ListRetrievalControllerSpec extends SpecBase with GuiceOneAppPerTest with 
       }
     }
   }
+
 }

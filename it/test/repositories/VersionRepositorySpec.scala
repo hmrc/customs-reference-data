@@ -52,9 +52,11 @@ class VersionRepositorySpec
 
       val expectedVersionId = VersionId("1")
 
-      val result = repository.save(expectedVersionId, messageInformation, RefDataFeed, Seq(listName), Instant.now()).futureValue
+      val result =
+        repository.save(expectedVersionId, messageInformation, RefDataFeed, Seq(listName), Instant.now()).futureValue
 
-      val expectedVersionInformation = VersionInformation(messageInformation, expectedVersionId, Instant.now, RefDataFeed, Seq(listName))
+      val expectedVersionInformation =
+        VersionInformation(messageInformation, expectedVersionId, Instant.now, RefDataFeed, Seq(listName))
 
       result.value mustEqual ()
 
@@ -72,8 +74,20 @@ class VersionRepositorySpec
       val messageInformation = Arbitrary.arbitrary[MessageInformation].sample.value
       val listName           = Arbitrary.arbitrary[ListName].sample.value
 
-      val v1 = VersionInformation(messageInformation.copy(snapshotDate = nowDate), VersionId("1"), nowTime, RefDataFeed, Seq(listName))
-      val v2 = VersionInformation(messageInformation.copy(snapshotDate = nowDate), VersionId("2"), nowTime.plus(1, ChronoUnit.DAYS), RefDataFeed, Seq(listName))
+      val v1 = VersionInformation(
+        messageInformation.copy(snapshotDate = nowDate),
+        VersionId("1"),
+        nowTime,
+        RefDataFeed,
+        Seq(listName)
+      )
+      val v2 = VersionInformation(
+        messageInformation.copy(snapshotDate = nowDate),
+        VersionId("2"),
+        nowTime.plus(1, ChronoUnit.DAYS),
+        RefDataFeed,
+        Seq(listName)
+      )
       val v3 = VersionInformation(
         messageInformation.copy(snapshotDate = nowDate.minusDays(1)),
         VersionId("3"),
@@ -105,7 +119,13 @@ class VersionRepositorySpec
           RefDataFeed,
           Seq(listName1)
         )
-      val v2 = VersionInformation(messageInformation.copy(snapshotDate = nowDate), VersionId("2"), nowTime, ColDataFeed, Seq(listName2))
+      val v2 = VersionInformation(
+        messageInformation.copy(snapshotDate = nowDate),
+        VersionId("2"),
+        nowTime,
+        ColDataFeed,
+        Seq(listName2)
+      )
 
       Seq(v1, v2).map(insert(_).futureValue)
 
@@ -155,8 +175,20 @@ class VersionRepositorySpec
       val listNames2 = Seq(ListName("1"), ListName("2"))
       val listNames3 = Seq(ListName("1.1"), ListName("2.1"))
 
-      val v1 = VersionInformation(oldMessageInformation, VersionId("1"), Instant.now().minus(1, ChronoUnit.DAYS), ColDataFeed, listNames1)
-      val v2 = VersionInformation(oldMessageInformation, VersionId("2"), Instant.now().minus(1, ChronoUnit.DAYS), RefDataFeed, listNames2)
+      val v1 = VersionInformation(
+        oldMessageInformation,
+        VersionId("1"),
+        Instant.now().minus(1, ChronoUnit.DAYS),
+        ColDataFeed,
+        listNames1
+      )
+      val v2 = VersionInformation(
+        oldMessageInformation,
+        VersionId("2"),
+        Instant.now().minus(1, ChronoUnit.DAYS),
+        RefDataFeed,
+        listNames2
+      )
       val v3 = VersionInformation(newMessageInformation, VersionId("3"), Instant.now(), RefDataFeed, listNames3)
 
       Seq(v1, v2, v3).map(insert(_).futureValue)
@@ -178,8 +210,20 @@ class VersionRepositorySpec
       val listNames4 = Seq(ListName("1.1"), ListName("2.1"))
 
       val v1 = VersionInformation(newMessageInformation, VersionId("1"), Instant.now(), ColDataFeed, listNames1)
-      val v2 = VersionInformation(oldMessageInformation, VersionId("2"), Instant.now().minus(1, ChronoUnit.DAYS), ColDataFeed, listNames2)
-      val v3 = VersionInformation(oldMessageInformation, VersionId("3"), Instant.now().minus(1, ChronoUnit.DAYS), RefDataFeed, listNames3)
+      val v2 = VersionInformation(
+        oldMessageInformation,
+        VersionId("2"),
+        Instant.now().minus(1, ChronoUnit.DAYS),
+        ColDataFeed,
+        listNames2
+      )
+      val v3 = VersionInformation(
+        oldMessageInformation,
+        VersionId("3"),
+        Instant.now().minus(1, ChronoUnit.DAYS),
+        RefDataFeed,
+        listNames3
+      )
       val v4 = VersionInformation(newMessageInformation, VersionId("4"), Instant.now(), RefDataFeed, listNames4)
 
       Seq(v1, v2, v3, v4).map(insert(_).futureValue)
@@ -218,10 +262,13 @@ class VersionRepositorySpec
         val versionId4 = VersionId("4")
 
         val listNames = Seq(ListName("a"), ListName("b"))
-        val v1        = VersionInformation(messageInformation1, versionId1, Instant.now().minus(15, DAYS), ColDataFeed, listNames)
-        val v2        = VersionInformation(messageInformation2, versionId2, Instant.now().minus(2, DAYS), ColDataFeed, listNames)
-        val v3        = VersionInformation(messageInformation3, versionId3, Instant.now().minus(1, DAYS), ColDataFeed, listNames)
-        val v4        = VersionInformation(messageInformation4, versionId4, Instant.now(), ColDataFeed, listNames)
+        val v1 =
+          VersionInformation(messageInformation1, versionId1, Instant.now().minus(15, DAYS), ColDataFeed, listNames)
+        val v2 =
+          VersionInformation(messageInformation2, versionId2, Instant.now().minus(2, DAYS), ColDataFeed, listNames)
+        val v3 =
+          VersionInformation(messageInformation3, versionId3, Instant.now().minus(1, DAYS), ColDataFeed, listNames)
+        val v4 = VersionInformation(messageInformation4, versionId4, Instant.now(), ColDataFeed, listNames)
 
         Seq(v1, v2, v3, v4).map(insert(_).futureValue)
 
@@ -242,10 +289,14 @@ class VersionRepositorySpec
         val versionId4 = VersionId("4")
 
         val listNames = Seq(ListName("a"), ListName("b"))
-        val v1        = VersionInformation(messageInformation1, versionId1, Instant.now().minus(18, DAYS), ColDataFeed, listNames)
-        val v2        = VersionInformation(messageInformation2, versionId2, Instant.now().minus(17, DAYS), ColDataFeed, listNames)
-        val v3        = VersionInformation(messageInformation3, versionId3, Instant.now().minus(16, DAYS), ColDataFeed, listNames)
-        val v4        = VersionInformation(messageInformation4, versionId4, Instant.now().minus(15, DAYS), ColDataFeed, listNames)
+        val v1 =
+          VersionInformation(messageInformation1, versionId1, Instant.now().minus(18, DAYS), ColDataFeed, listNames)
+        val v2 =
+          VersionInformation(messageInformation2, versionId2, Instant.now().minus(17, DAYS), ColDataFeed, listNames)
+        val v3 =
+          VersionInformation(messageInformation3, versionId3, Instant.now().minus(16, DAYS), ColDataFeed, listNames)
+        val v4 =
+          VersionInformation(messageInformation4, versionId4, Instant.now().minus(15, DAYS), ColDataFeed, listNames)
 
         Seq(v1, v2, v3, v4).map(insert(_).futureValue)
 
@@ -266,10 +317,14 @@ class VersionRepositorySpec
         val versionId4 = VersionId("4")
 
         val listNames = Seq(ListName("a"), ListName("b"))
-        val v1        = VersionInformation(messageInformation1, versionId1, Instant.now().minus(18, DAYS), RefDataFeed, listNames)
-        val v2        = VersionInformation(messageInformation2, versionId2, Instant.now().minus(17, DAYS), RefDataFeed, listNames)
-        val v3        = VersionInformation(messageInformation3, versionId3, Instant.now().minus(16, DAYS), RefDataFeed, listNames)
-        val v4        = VersionInformation(messageInformation4, versionId4, Instant.now().minus(15, DAYS), RefDataFeed, listNames)
+        val v1 =
+          VersionInformation(messageInformation1, versionId1, Instant.now().minus(18, DAYS), RefDataFeed, listNames)
+        val v2 =
+          VersionInformation(messageInformation2, versionId2, Instant.now().minus(17, DAYS), RefDataFeed, listNames)
+        val v3 =
+          VersionInformation(messageInformation3, versionId3, Instant.now().minus(16, DAYS), RefDataFeed, listNames)
+        val v4 =
+          VersionInformation(messageInformation4, versionId4, Instant.now().minus(15, DAYS), RefDataFeed, listNames)
 
         Seq(v1, v2, v3, v4).map(insert(_).futureValue)
 
@@ -294,10 +349,13 @@ class VersionRepositorySpec
         val versionId4 = VersionId("4")
 
         val listNames = Seq(ListName("a"), ListName("b"))
-        val v1        = VersionInformation(messageInformation1, versionId1, Instant.now().minus(15, DAYS), ColDataFeed, listNames)
-        val v2        = VersionInformation(messageInformation2, versionId2, Instant.now().minus(2, DAYS), ColDataFeed, listNames)
-        val v3        = VersionInformation(messageInformation3, versionId3, Instant.now().minus(1, DAYS), ColDataFeed, listNames)
-        val v4        = VersionInformation(messageInformation4, versionId4, Instant.now(), ColDataFeed, listNames)
+        val v1 =
+          VersionInformation(messageInformation1, versionId1, Instant.now().minus(15, DAYS), ColDataFeed, listNames)
+        val v2 =
+          VersionInformation(messageInformation2, versionId2, Instant.now().minus(2, DAYS), ColDataFeed, listNames)
+        val v3 =
+          VersionInformation(messageInformation3, versionId3, Instant.now().minus(1, DAYS), ColDataFeed, listNames)
+        val v4 = VersionInformation(messageInformation4, versionId4, Instant.now(), ColDataFeed, listNames)
 
         Seq(v1, v2, v3, v4).map(insert(_).futureValue)
 

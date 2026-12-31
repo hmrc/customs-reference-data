@@ -35,46 +35,48 @@ trait ReferenceDataService extends Logging {
 }
 
 private[ingestion] class ReferenceDataServiceImpl @Inject() (
-  listRepository: ListRepository,
-  versionRepository: VersionRepository,
-  versionIdProducer: VersionIdProducer,
-  timeService: TimeService,
-  val mongoComponent: MongoComponent
+    listRepository: ListRepository,
+    versionRepository: VersionRepository,
+    versionIdProducer: VersionIdProducer,
+    timeService: TimeService,
+    val mongoComponent: MongoComponent
 )(implicit ec: ExecutionContext)
     extends ReferenceDataService
     with Transactions {
 
-  implicit private val tc: TransactionConfiguration = TransactionConfiguration.strict
+  private implicit val tc: TransactionConfiguration = TransactionConfiguration.strict
 
   def insert(feed: ApiDataSource, payload: ReferenceDataPayload): Future[Either[ErrorDetails, Unit]] = {
     val versionId = versionIdProducer()
     val now       = timeService.currentInstant()
 
-    versionRepository.getExpiredVersions(now, feed).flatMap {
-      versionIds =>
-        withSessionAndTransaction(
-          _ =>
-            (
-              for {
-                _           <- EitherT(versionRepository.save(versionId, payload.messageInformation, feed, payload.listNames, now))
-                writeResult <- EitherT(insert(payload, versionId, now))
-                _           <- EitherT(listRepository.remove(versionIds))
-                _           <- EitherT(versionRepository.remove(versionIds))
-              } yield writeResult
-            ).value.map {
-              case Left(value) =>
-                throw ErrorDetailsException(value)
-              case Right(value) =>
-                Right(value)
-            }
-        ).recover {
-          case e: ErrorDetailsException => Left(e.errorDetails)
-          case NonFatal(e)              => Left(MongoError(e.getMessage))
+    versionRepository.getExpiredVersions(now, feed).flatMap { versionIds =>
+      withSessionAndTransaction(_ =>
+        (
+          for {
+            _ <- EitherT(versionRepository.save(versionId, payload.messageInformation, feed, payload.listNames, now))
+            writeResult <- EitherT(insert(payload, versionId, now))
+            _           <- EitherT(listRepository.remove(versionIds))
+            _           <- EitherT(versionRepository.remove(versionIds))
+          } yield writeResult
+        ).value.map {
+          case Left(value) =>
+            throw ErrorDetailsException(value)
+          case Right(value) =>
+            Right(value)
         }
+      ).recover {
+        case e: ErrorDetailsException => Left(e.errorDetails)
+        case NonFatal(e)              => Left(MongoError(e.getMessage))
+      }
     }
   }
 
-  private def insert(payload: ReferenceDataPayload, versionId: VersionId, now: Instant): Future[Either[ErrorDetails, Unit]] =
+  private def insert(
+      payload: ReferenceDataPayload,
+      versionId: VersionId,
+      now: Instant
+  ): Future[Either[ErrorDetails, Unit]] =
     Future
       .sequence(payload.toIterable(versionId, now).map(listRepository.insertList))
       .map {
@@ -97,4 +99,5 @@ private[ingestion] class ReferenceDataServiceImpl @Inject() (
 
           Left(MongoError(message))
       }
+
 }

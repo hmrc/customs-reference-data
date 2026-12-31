@@ -29,17 +29,18 @@ import scala.collection.mutable.ListBuffer
 class SchemaValidationService @Inject() (jsonValidationService: JsonValidationService) {
 
   private def problemHandler(schemaValidationProblems: ListBuffer[Problem]): ProblemHandler =
-    _.forEach {
-      problem =>
-        schemaValidationProblems += problem
-    }
+    _.forEach(problem => schemaValidationProblems += problem)
 
   def validate(schema: JsonSchema, json: JsValue): Either[BadRequestError, JsObject] = {
 
     val schemaValidationProblems = ListBuffer.empty[Problem]
 
     val jsonReader: JsonReader =
-      jsonValidationService.createReader(new StringReader(json.toString), schema, problemHandler(schemaValidationProblems))
+      jsonValidationService.createReader(
+        new StringReader(json.toString),
+        schema,
+        problemHandler(schemaValidationProblems)
+      )
 
     try {
       jsonReader.read()
@@ -49,7 +50,8 @@ class SchemaValidationService @Inject() (jsonValidationService: JsonValidationSe
           .validate[JsObject]
           .asEither
           .fold(
-            validationError => Left(InvalidJsonError(validationError.mkString("Errors while parsing json: ", " ; ", ""))),
+            validationError =>
+              Left(InvalidJsonError(validationError.mkString("Errors while parsing json: ", " ; ", ""))),
             jsObject => Right(jsObject)
           )
       else Left(SchemaValidationError.fromJsonSchemaProblems(schemaValidationProblems.toList))
@@ -60,4 +62,5 @@ class SchemaValidationService @Inject() (jsonValidationService: JsonValidationSe
     } finally jsonReader.close()
 
   }
+
 }
