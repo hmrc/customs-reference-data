@@ -42,7 +42,7 @@ import scala.io.Source
 
 class GetListsIntegrationSpec extends ItSpecBase with ConsumptionHelper with GuiceOneServerPerSuite with MongoSupport {
 
-  implicit override lazy val app: Application = GuiceApplicationBuilder()
+  override implicit lazy val app: Application = GuiceApplicationBuilder()
     .configure()
     .overrides(bind[ListRepository].to[TestListRepository].eagerly())
     .build()
@@ -58,8 +58,10 @@ class GetListsIntegrationSpec extends ItSpecBase with ConsumptionHelper with Gui
 
     lazy val request: String = Source.fromInputStream(stream).mkString
 
-    val postUrl                                          = s"http://localhost:$port/customs-reference-data/reference-data-lists"
-    def getListUrl(listName: ListName = defaultListName) = s"http://localhost:$port/customs-reference-data/lists/${listName.listName}"
+    val postUrl = s"http://localhost:$port/customs-reference-data/reference-data-lists"
+
+    def getListUrl(listName: ListName = defaultListName) =
+      s"http://localhost:$port/customs-reference-data/lists/${listName.listName}"
 
     listRepo.collection.drop().toFuture().futureValue
     versionRepo.collection.drop().toFuture().futureValue
@@ -67,11 +69,18 @@ class GetListsIntegrationSpec extends ItSpecBase with ConsumptionHelper with Gui
     val versionId: VersionId = VersionId("test-version-id")
     val now                  = Instant.now()
 
-    versionRepo.save(versionId, defaultMessageInformation, ApiDataSource.RefDataFeed, Seq(defaultListName), now).futureValue
+    versionRepo
+      .save(versionId, defaultMessageInformation, ApiDataSource.RefDataFeed, Seq(defaultListName), now)
+      .futureValue
 
     listRepo.insertList(basicList(versionId)).futureValue
 
-    versionRepo.getLatest(defaultListName).futureValue.map(_.messageInformation).value mustEqual defaultMessageInformation
+    versionRepo
+      .getLatest(defaultListName)
+      .futureValue
+      .map(_.messageInformation)
+      .value mustEqual defaultMessageInformation
+
   }
 
   "ListRetrievalController" - {
@@ -85,14 +94,13 @@ class GetListsIntegrationSpec extends ItSpecBase with ConsumptionHelper with Gui
     }
     "When get ListName is called while data ingestion is in progress" - {
       "should return a list from the previous version" in new Setup {
-        ws.url(postUrl).post(Json.parse(request)) map {
-          r =>
-            r.status mustEqual ACCEPTED
+        ws.url(postUrl).post(Json.parse(request)).map { r =>
+          r.status mustEqual ACCEPTED
 
-            val myResponse: WSResponse = ws.url(getListUrl()).get().futureValue
+          val myResponse: WSResponse = ws.url(getListUrl()).get().futureValue
 
-            (Json.parse(myResponse.body) \ "meta" \ "version").as[String] mustEqual versionId.versionId
-            (Json.parse(myResponse.body) \ "data").as[Seq[JsObject]] mustEqual defaultData
+          (Json.parse(myResponse.body) \ "meta" \ "version").as[String] mustEqual versionId.versionId
+          (Json.parse(myResponse.body) \ "data").as[Seq[JsObject]] mustEqual defaultData
         }
       }
     }

@@ -79,16 +79,14 @@ class ListRetrievalServiceSpec extends SpecBase with ScalaCheckPropertyChecks {
 
     "get (without filter)" - {
       "should succeed" - {
-        "when code list found" in {
-          forAll(listNameGen) {
-            listName =>
-              when(mockResourceService.getJson(any())).thenReturn(Success(JsArray()))
-              val service  = new ListRetrievalService(mockResourceService)
-              val codeList = CodeList(listName)
-              val result   = service.get(codeList, None)
-              result.isSuccess mustEqual true
+        "when code list found" in
+          forAll(listNameGen) { listName =>
+            when(mockResourceService.getJson(any())).thenReturn(Success(JsArray()))
+            val service  = new ListRetrievalService(mockResourceService)
+            val codeList = CodeList(listName)
+            val result   = service.get(codeList, None)
+            result.isSuccess mustEqual true
           }
-        }
       }
 
       "should fail" - {
@@ -109,48 +107,48 @@ class ListRetrievalServiceSpec extends SpecBase with ScalaCheckPropertyChecks {
 
         val customsOffices = Json
           .parse("""
-              |[
-              |  {
-              |    "name": "CO1",
-              |    "id": "XI1",
-              |    "countryId": "XI",
-              |    "roles": [
-              |      {
-              |        "role": "DEP"
-              |      },
-              |      {
-              |        "role": "TRA"
-              |      }
-              |    ]
-              |  },
-              |  {
-              |    "name": "CO2",
-              |    "id": "GB1",
-              |    "countryId": "GB",
-              |    "roles": [
-              |      {
-              |        "role": "TRA"
-              |      },
-              |      {
-              |        "role": "AUT"
-              |      }
-              |    ]
-              |  },
-              |  {
-              |    "name": "CO3",
-              |    "id": "GB2",
-              |    "countryId": "GB",
-              |    "roles": [
-              |      {
-              |        "role": "TRA"
-              |      },
-              |      {
-              |        "role": "DES"
-              |      }
-              |    ]
-              |  }
-              |]
-              |""".stripMargin)
+                   |[
+                   |  {
+                   |    "name": "CO1",
+                   |    "id": "XI1",
+                   |    "countryId": "XI",
+                   |    "roles": [
+                   |      {
+                   |        "role": "DEP"
+                   |      },
+                   |      {
+                   |        "role": "TRA"
+                   |      }
+                   |    ]
+                   |  },
+                   |  {
+                   |    "name": "CO2",
+                   |    "id": "GB1",
+                   |    "countryId": "GB",
+                   |    "roles": [
+                   |      {
+                   |        "role": "TRA"
+                   |      },
+                   |      {
+                   |        "role": "AUT"
+                   |      }
+                   |    ]
+                   |  },
+                   |  {
+                   |    "name": "CO3",
+                   |    "id": "GB2",
+                   |    "countryId": "GB",
+                   |    "roles": [
+                   |      {
+                   |        "role": "TRA"
+                   |      },
+                   |      {
+                   |        "role": "DES"
+                   |      }
+                   |    ]
+                   |  }
+                   |]
+                   |""".stripMargin)
           .as[JsArray]
 
         "must return values that match the filter" - {
@@ -160,35 +158,35 @@ class ListRetrievalServiceSpec extends SpecBase with ScalaCheckPropertyChecks {
             val filterParams = FilterParams(Seq("data.countryId" -> Seq("GB")))
             val result       = service.get(codeList, Some(filterParams))
             result.get mustEqual Json.parse("""
-                |[
-                |  {
-                |    "name": "CO2",
-                |    "id": "GB1",
-                |    "countryId": "GB",
-                |    "roles": [
-                |      {
-                |        "role": "TRA"
-                |      },
-                |      {
-                |        "role": "AUT"
-                |      }
-                |    ]
-                |  },
-                |  {
-                |    "name": "CO3",
-                |    "id": "GB2",
-                |    "countryId": "GB",
-                |    "roles": [
-                |      {
-                |        "role": "TRA"
-                |      },
-                |      {
-                |        "role": "DES"
-                |      }
-                |    ]
-                |  }
-                |]
-                |""".stripMargin)
+                                              |[
+                                              |  {
+                                              |    "name": "CO2",
+                                              |    "id": "GB1",
+                                              |    "countryId": "GB",
+                                              |    "roles": [
+                                              |      {
+                                              |        "role": "TRA"
+                                              |      },
+                                              |      {
+                                              |        "role": "AUT"
+                                              |      }
+                                              |    ]
+                                              |  },
+                                              |  {
+                                              |    "name": "CO3",
+                                              |    "id": "GB2",
+                                              |    "countryId": "GB",
+                                              |    "roles": [
+                                              |      {
+                                              |        "role": "TRA"
+                                              |      },
+                                              |      {
+                                              |        "role": "DES"
+                                              |      }
+                                              |    ]
+                                              |  }
+                                              |]
+                                              |""".stripMargin)
           }
 
           "when multiple filters" in {
@@ -198,35 +196,35 @@ class ListRetrievalServiceSpec extends SpecBase with ScalaCheckPropertyChecks {
             val filterParams = FilterParams(Seq("data.countryId" -> Seq("GB"), "data.roles.role" -> Seq("AUT", "DES")))
             val result       = service.get(codeList, Some(filterParams))
             result.get mustEqual Json.parse("""
-                |[
-                |  {
-                |    "name": "CO2",
-                |    "id": "GB1",
-                |    "countryId": "GB",
-                |    "roles": [
-                |      {
-                |        "role": "TRA"
-                |      },
-                |      {
-                |        "role": "AUT"
-                |      }
-                |    ]
-                |  },
-                |  {
-                |    "name": "CO3",
-                |    "id": "GB2",
-                |    "countryId": "GB",
-                |    "roles": [
-                |      {
-                |        "role": "TRA"
-                |      },
-                |      {
-                |        "role": "DES"
-                |      }
-                |    ]
-                |  }
-                |]
-                |""".stripMargin)
+                                              |[
+                                              |  {
+                                              |    "name": "CO2",
+                                              |    "id": "GB1",
+                                              |    "countryId": "GB",
+                                              |    "roles": [
+                                              |      {
+                                              |        "role": "TRA"
+                                              |      },
+                                              |      {
+                                              |        "role": "AUT"
+                                              |      }
+                                              |    ]
+                                              |  },
+                                              |  {
+                                              |    "name": "CO3",
+                                              |    "id": "GB2",
+                                              |    "countryId": "GB",
+                                              |    "roles": [
+                                              |      {
+                                              |        "role": "TRA"
+                                              |      },
+                                              |      {
+                                              |        "role": "DES"
+                                              |      }
+                                              |    ]
+                                              |  }
+                                              |]
+                                              |""".stripMargin)
           }
         }
       }
@@ -237,21 +235,21 @@ class ListRetrievalServiceSpec extends SpecBase with ScalaCheckPropertyChecks {
 
         val json = Json
           .parse("""
-            |[
-            |  {
-            |    "code": "AD",
-            |    "description": "Andorra"
-            |  },
-            |  {
-            |    "code": "ES",
-            |    "description": "Spain"
-            |  },
-            |  {
-            |    "code": "FR",
-            |    "description": "France"
-            |  }
-            |]
-            |""".stripMargin)
+                   |[
+                   |  {
+                   |    "code": "AD",
+                   |    "description": "Andorra"
+                   |  },
+                   |  {
+                   |    "code": "ES",
+                   |    "description": "Spain"
+                   |  },
+                   |  {
+                   |    "code": "FR",
+                   |    "description": "France"
+                   |  }
+                   |]
+                   |""".stripMargin)
           .as[JsArray]
 
         "must return values that match the filter" in {
@@ -260,15 +258,16 @@ class ListRetrievalServiceSpec extends SpecBase with ScalaCheckPropertyChecks {
           val filterParams = FilterParams(Seq("data.code" -> Seq("AD")))
           val result       = service.get(codeList, Some(filterParams))
           result.get mustEqual Json.parse("""
-              |[
-              |  {
-              |    "code": "AD",
-              |    "description": "Andorra"
-              |  }
-              |]
-              |""".stripMargin)
+                                            |[
+                                            |  {
+                                            |    "code": "AD",
+                                            |    "description": "Andorra"
+                                            |  }
+                                            |]
+                                            |""".stripMargin)
         }
       }
     }
   }
+
 }

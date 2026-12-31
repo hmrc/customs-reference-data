@@ -54,4 +54,5 @@ class ListRepositorySpec extends SpecBase with GuiceOneAppPerSuite with BeforeAn
       )
     }
   }
+
 }

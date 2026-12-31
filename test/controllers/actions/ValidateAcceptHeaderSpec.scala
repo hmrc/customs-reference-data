@@ -67,4 +67,5 @@ class ValidateAcceptHeaderSpec extends SpecBase {
       }
     }
   }
+
 }

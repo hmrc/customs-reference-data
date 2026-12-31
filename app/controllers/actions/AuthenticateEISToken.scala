@@ -32,8 +32,9 @@ import scala.concurrent.{ExecutionContext, Future}
 trait AuthenticateEISToken extends ActionFilter[Request] with ActionBuilder[Request, AnyContent]
 
 @Singleton
-class AuthenticateEISTokenImpl @Inject() (appConfig: AppConfig, parsers: BodyParsers.Default)(implicit val executionContext: ExecutionContext)
-    extends AuthenticateEISToken
+class AuthenticateEISTokenImpl @Inject() (appConfig: AppConfig, parsers: BodyParsers.Default)(
+    implicit val executionContext: ExecutionContext
+) extends AuthenticateEISToken
     with Logging {
 
   private val incomingAuthConfig = appConfig.incomingAuth

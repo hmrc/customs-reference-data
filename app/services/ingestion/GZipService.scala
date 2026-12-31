@@ -35,4 +35,5 @@ private[ingestion] object GZipService {
       case Success(value)     => Right(value)
       case Failure(exception) => Left(OtherError(exception.getMessage))
     }
+
 }

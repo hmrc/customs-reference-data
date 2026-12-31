@@ -28,4 +28,5 @@ object AppDependencies {
     "org.apache.pekko"     %% "pekko-testkit"           % pekkoVersion,
     "org.apache.pekko"     %% "pekko-stream-testkit"    % pekkoVersion
   ).map(_ % "test")
+
 }

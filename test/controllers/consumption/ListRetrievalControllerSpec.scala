@@ -41,7 +41,12 @@ import services.consumption.ListRetrievalService
 
 import scala.concurrent.Future
 
-class ListRetrievalControllerSpec extends SpecBase with GuiceOneAppPerTest with ScalaCheckPropertyChecks with ModelArbitraryInstances with BeforeAndAfterEach {
+class ListRetrievalControllerSpec
+    extends SpecBase
+    with GuiceOneAppPerTest
+    with ScalaCheckPropertyChecks
+    with ModelArbitraryInstances
+    with BeforeAndAfterEach {
 
   private val mockListRetrievalService = mock[ListRetrievalService]
 
@@ -83,7 +88,7 @@ class ListRetrievalControllerSpec extends SpecBase with GuiceOneAppPerTest with 
             val json = ImmSeq(
               Json.obj(
                 "documentType" -> "C651",
-                "description"  -> "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
+                "description" -> "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
               ),
               Json.obj(
                 "documentType" -> "C658",
@@ -98,30 +103,32 @@ class ListRetrievalControllerSpec extends SpecBase with GuiceOneAppPerTest with 
 
             val result = route(app, fakeRequest).get
 
-            val expectedJson = Json.parse(s"""
-                |{
-                |  "_links": {
-                |    "self": {
-                |      "href": "/customs-reference-data/lists/AdditionalInformation"
-                |    }
-                |  },
-                |  "meta": {
-                |    "version": "${version.versionId}",
-                |    "snapshotDate": "${version.messageInformation.snapshotDate}"
-                |  },
-                |  "id": "AdditionalInformation",
-                |  "data": [
-                |    {
-                |      "documentType": "C651",
-                |      "description": "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
-                |    },
-                |    {
-                |      "documentType": "C658",
-                |      "description": "Fallback Document for movements of excise goods under suspension of excise duty, as referred to in Article 9(1) of Commission Delegated Regulation (EU) 2022/1636"
-                |    }
-                |  ]
-                |}
-                |""".stripMargin)
+            val expectedJson = Json.parse(
+              s"""
+                 |{
+                 |  "_links": {
+                 |    "self": {
+                 |      "href": "/customs-reference-data/lists/AdditionalInformation"
+                 |    }
+                 |  },
+                 |  "meta": {
+                 |    "version": "${version.versionId}",
+                 |    "snapshotDate": "${version.messageInformation.snapshotDate}"
+                 |  },
+                 |  "id": "AdditionalInformation",
+                 |  "data": [
+                 |    {
+                 |      "documentType": "C651",
+                 |      "description": "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
+                 |    },
+                 |    {
+                 |      "documentType": "C658",
+                 |      "description": "Fallback Document for movements of excise goods under suspension of excise duty, as referred to in Article 9(1) of Commission Delegated Regulation (EU) 2022/1636"
+                 |    }
+                 |  ]
+                 |}
+                 |""".stripMargin
+            )
 
             status(result) mustEqual OK
             contentAsJson(result) mustEqual expectedJson
@@ -146,7 +153,7 @@ class ListRetrievalControllerSpec extends SpecBase with GuiceOneAppPerTest with 
             val json = ImmSeq(
               Json.obj(
                 "documentType" -> "C651",
-                "description"  -> "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
+                "description" -> "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
               )
             )
 
@@ -157,26 +164,28 @@ class ListRetrievalControllerSpec extends SpecBase with GuiceOneAppPerTest with 
 
             val result = route(app, fakeRequest).get
 
-            val expectedJson = Json.parse(s"""
-                |{
-                |  "_links": {
-                |    "self": {
-                |      "href": "/customs-reference-data/lists/AdditionalInformation?data.documentType=C651"
-                |    }
-                |  },
-                |  "meta": {
-                |    "version": "${version.versionId}",
-                |    "snapshotDate": "${version.messageInformation.snapshotDate}"
-                |  },
-                |  "id": "AdditionalInformation",
-                |  "data": [
-                |    {
-                |      "documentType": "C651",
-                |      "description": "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
-                |    }
-                |  ]
-                |}
-                |""".stripMargin)
+            val expectedJson = Json.parse(
+              s"""
+                 |{
+                 |  "_links": {
+                 |    "self": {
+                 |      "href": "/customs-reference-data/lists/AdditionalInformation?data.documentType=C651"
+                 |    }
+                 |  },
+                 |  "meta": {
+                 |    "version": "${version.versionId}",
+                 |    "snapshotDate": "${version.messageInformation.snapshotDate}"
+                 |  },
+                 |  "id": "AdditionalInformation",
+                 |  "data": [
+                 |    {
+                 |      "documentType": "C651",
+                 |      "description": "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
+                 |    }
+                 |  ]
+                 |}
+                 |""".stripMargin
+            )
 
             status(result) mustEqual OK
             contentAsJson(result) mustEqual expectedJson
@@ -306,4 +315,5 @@ class ListRetrievalControllerSpec extends SpecBase with GuiceOneAppPerTest with 
       }
     }
   }
+
 }

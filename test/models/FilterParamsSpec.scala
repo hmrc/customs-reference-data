@@ -143,4 +143,5 @@ class FilterParamsSpec extends SpecBase {
       )
     }
   }
+
 }

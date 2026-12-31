@@ -41,21 +41,19 @@ class ReferenceDataPayloadSpec extends SpecBase with ScalaCheckDrivenPropertyChe
         val versionId = VersionId("1")
         val createdOn = Instant.now()
 
-        forAll(Gen.choose(1, 5), Gen.choose(1, 5)) {
-          (numberOfLists, numberOfListItems) =>
-            forAll(genReferenceDataListsJson(numberOfLists, numberOfListItems)) {
-              data =>
-                val referenceDataPayload = ReferenceDataListsPayload(data)
+        forAll(Gen.choose(1, 5), Gen.choose(1, 5)) { (numberOfLists, numberOfListItems) =>
+          forAll(genReferenceDataListsJson(numberOfLists, numberOfListItems)) { data =>
+            val referenceDataPayload = ReferenceDataListsPayload(data)
 
-                val expectedResult = referenceDataPayload
-                  .toIterable(versionId, createdOn)
-                  .map(_.name)
-                  .toSeq
-                  .distinct
-                  .toSet
+            val expectedResult = referenceDataPayload
+              .toIterable(versionId, createdOn)
+              .map(_.name)
+              .toSeq
+              .distinct
+              .toSet
 
-                referenceDataPayload.listNames.toSet mustEqual expectedResult
-            }
+            referenceDataPayload.listNames.toSet mustEqual expectedResult
+          }
         }
       }
     }
@@ -67,25 +65,22 @@ class ReferenceDataPayloadSpec extends SpecBase with ScalaCheckDrivenPropertyChe
           val versionId = VersionId("1")
           val createdOn = Instant.now()
 
-          forAll(Gen.choose(1, 10), Gen.choose(1, 10)) {
-            (numberOfLists, numberOfListItems) =>
-              forAll(genReferenceDataListsJson(numberOfLists, numberOfListItems)) {
-                data =>
-                  val referenceDataPayload = ReferenceDataListsPayload(data)
+          forAll(Gen.choose(1, 10), Gen.choose(1, 10)) { (numberOfLists, numberOfListItems) =>
+            forAll(genReferenceDataListsJson(numberOfLists, numberOfListItems)) { data =>
+              val referenceDataPayload = ReferenceDataListsPayload(data)
 
-                  val referenceDataLists = referenceDataPayload.toIterable(versionId, createdOn)
+              val referenceDataLists = referenceDataPayload.toIterable(versionId, createdOn)
 
-                  referenceDataLists.map(_.entries).foreach {
-                    x =>
-                      x.length mustEqual numberOfListItems
+              referenceDataLists.map(_.entries).foreach { x =>
+                x.length mustEqual numberOfListItems
 
-                      x.foreach {
-                        _ must haveVersionId(versionId)
-                      }
-                  }
-
-                  referenceDataLists.size mustEqual numberOfLists
+                x.foreach {
+                  _ must haveVersionId(versionId)
+                }
               }
+
+              referenceDataLists.size mustEqual numberOfLists
+            }
           }
         }
 
@@ -94,16 +89,14 @@ class ReferenceDataPayloadSpec extends SpecBase with ScalaCheckDrivenPropertyChe
           val versionId = VersionId("1")
           val createdOn = Instant.now()
 
-          forAll(Gen.choose(1, 10)) {
-            numberOfLists =>
-              forAll(genReferenceDataListsJson(numberOfLists, 0)) {
-                data =>
-                  val referenceDataPayload = ReferenceDataListsPayload(data)
+          forAll(Gen.choose(1, 10)) { numberOfLists =>
+            forAll(genReferenceDataListsJson(numberOfLists, 0)) { data =>
+              val referenceDataPayload = ReferenceDataListsPayload(data)
 
-                  val referenceDataLists = referenceDataPayload.toIterable(versionId, createdOn)
+              val referenceDataLists = referenceDataPayload.toIterable(versionId, createdOn)
 
-                  referenceDataLists.size mustEqual numberOfLists
-              }
+              referenceDataLists.size mustEqual numberOfLists
+            }
           }
         }
       }

@@ -33,6 +33,7 @@ object SuccessfulWrite {
 
   def apply(list: GenericList): SuccessfulWrite =
     new SuccessfulWrite(list.name, list.entries.length)
+
 }
 
 case class FailedWrite(listName: ListName, numberOfListEntries: Int) extends ListRepositoryWriteResult {
@@ -44,4 +45,5 @@ object FailedWrite {
 
   def apply(list: GenericList): FailedWrite =
     new FailedWrite(list.name, list.entries.length)
+
 }

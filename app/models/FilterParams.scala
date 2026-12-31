@@ -21,12 +21,10 @@ import play.api.mvc.QueryStringBindable
 case class FilterParams(parameters: Seq[(String, Seq[String])]) {
 
   def toList: Seq[(String, String)] =
-    parameters.flatMap {
-      case (key, values) =>
-        values.map {
-          value => key -> value
-        }
+    parameters.flatMap { case (key, values) =>
+      values.map(value => key -> value)
     }
+
 }
 
 object FilterParams {
@@ -44,12 +42,10 @@ object FilterParams {
 
       override def unbind(key: String, filters: FilterParams): String =
         filters.parameters
-          .flatMap {
-            case (key, values) =>
-              values.map(
-                value => s"$key=$value"
-              )
+          .flatMap { case (key, values) =>
+            values.map(value => s"$key=$value")
           }
           .mkString("&")
     }
+
 }

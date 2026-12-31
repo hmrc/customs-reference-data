@@ -28,22 +28,26 @@ import scala.concurrent.ExecutionContext
 import scala.concurrent.Future
 
 class ListRetrievalService @Inject() (
-  listRepository: ListRepository,
-  versionRepository: VersionRepository
+    listRepository: ListRepository,
+    versionRepository: VersionRepository
 )(implicit ec: ExecutionContext) {
 
-  def getStreamedList(listName: ListName, versionId: VersionId, filter: Option[FilterParams]): Source[JsObject, NotUsed] =
+  def getStreamedList(
+      listName: ListName,
+      versionId: VersionId,
+      filter: Option[FilterParams]
+  ): Source[JsObject, NotUsed] =
     listRepository.getListByName(listName, versionId, filter).via(ProjectEmbeddedJsonFlow(listName).project)
 
   def getLatestVersion(listName: ListName): Future[Option[VersionInformation]] =
     versionRepository.getLatest(listName)
 
   def getResourceLinks: Future[Option[ResourceLinks]] =
-    versionRepository.getLatestListNames.map {
-      listNames =>
-        if (listNames.nonEmpty)
-          Some(ResourceLinks(listNames))
-        else
-          None
+    versionRepository.getLatestListNames.map { listNames =>
+      if (listNames.nonEmpty)
+        Some(ResourceLinks(listNames))
+      else
+        None
     }
+
 }

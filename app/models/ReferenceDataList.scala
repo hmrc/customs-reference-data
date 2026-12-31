@@ -24,27 +24,26 @@ case class ReferenceDataList(id: ListName, metaData: MetaData, data: Seq[JsObjec
 object ReferenceDataList {
 
   implicit val writes: OWrites[ReferenceDataList] =
-    OWrites[ReferenceDataList] {
-      referenceDataList =>
-        Json.obj(
-          "_links" -> {
-            Json.obj(
-              "self" ->
-                Json.obj(
-                  "href" -> s"customs-reference-data/lists/${referenceDataList.id.listName}"
-                )
-            )
-          },
-          "id"       -> referenceDataList.id.listName,
-          "metaData" -> Json.toJsObject(referenceDataList.metaData),
-          "data"     -> referenceDataList.data
-        )
+    OWrites[ReferenceDataList] { referenceDataList =>
+      Json.obj(
+        "_links" ->
+          Json.obj(
+            "self" ->
+              Json.obj(
+                "href" -> s"customs-reference-data/lists/${referenceDataList.id.listName}"
+              )
+          ),
+        "id"       -> referenceDataList.id.listName,
+        "metaData" -> Json.toJsObject(referenceDataList.metaData),
+        "data"     -> referenceDataList.data
+      )
     }
 
   implicit val reads: Reads[ReferenceDataList] =
-    (
-      (__ \ "id").read[String].map(ListName.apply) and
-        (__ \ "metaData").read[MetaData] and
-        (__ \ "data").read[List[JsObject]]
-    )(ReferenceDataList.apply)
+    (__ \ "id")
+      .read[String]
+      .map(ListName.apply)
+      .and((__ \ "metaData").read[MetaData])
+      .and((__ \ "data").read[List[JsObject]])(ReferenceDataList.apply)
+
 }

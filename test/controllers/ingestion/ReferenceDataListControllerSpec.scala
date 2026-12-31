@@ -75,7 +75,8 @@ class ReferenceDataListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
 
     "returns with an Internal Server Error when the has been validated but data was not processed successfully" in {
       when(mockSchemaValidationService.validate(any(), any())).thenReturn(Right(testJson))
-      when(mockReferenceDataService.insert(eqTo(RefDataFeed), any())).thenReturn(Future.successful(Left(MongoError("error"))))
+      when(mockReferenceDataService.insert(eqTo(RefDataFeed), any()))
+        .thenReturn(Future.successful(Left(MongoError("error"))))
 
       val result = route(app, fakeRequest).value
 
@@ -100,4 +101,5 @@ class ReferenceDataListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
         bind[SchemaValidationService].toInstance(mockSchemaValidationService)
       )
       .build()
+
 }

@@ -28,12 +28,12 @@ import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
 import scala.concurrent.{ExecutionContext, Future}
 
 abstract class IngestionController(
-  cc: ControllerComponents,
-  referenceDataService: ReferenceDataService,
-  schemaValidationService: SchemaValidationService,
-  logHeaders: LogHeaders,
-  authenticateEISToken: AuthenticateEISToken,
-  validateAcceptHeader: ValidateAcceptHeader
+    cc: ControllerComponents,
+    referenceDataService: ReferenceDataService,
+    schemaValidationService: SchemaValidationService,
+    logHeaders: LogHeaders,
+    authenticateEISToken: AuthenticateEISToken,
+    validateAcceptHeader: ValidateAcceptHeader
 )(implicit ec: ExecutionContext)
     extends BackendController(cc)
     with Logging {
@@ -45,11 +45,13 @@ abstract class IngestionController(
   val source: ApiDataSource
 
   def post(): Action[JsValue] =
-    (logHeaders andThen authenticateEISToken andThen validateAcceptHeader).async(parseRequestBody(parse)) {
+    logHeaders.andThen(authenticateEISToken).andThen(validateAcceptHeader).async(parseRequestBody(parse)) {
       implicit request =>
         (
           for {
-            validate <- EitherT.fromEither[Future](schemaValidationService.validate(schemaProvider.getSchema, request.body))
+            validate <- EitherT.fromEither[Future](
+              schemaValidationService.validate(schemaProvider.getSchema, request.body)
+            )
             referenceDataPayload = ReferenceDataListsPayload(validate)
             insert <- EitherT(referenceDataService.insert(source, referenceDataPayload))
           } yield insert
@@ -59,12 +61,17 @@ abstract class IngestionController(
             Accepted
           case Left(error: BadRequestError) =>
             val response = Json.toJson(error)
-            logger.error(s"[controllers.ingestion.IngestionController]: Failed because of error: ${Json.stringify(response)}")
+            logger.error(
+              s"[controllers.ingestion.IngestionController]: Failed because of error: ${Json.stringify(response)}"
+            )
             BadRequest(response)
           case Left(error) =>
             val response = Json.toJson(error)
-            logger.error(s"[controllers.ingestion.IngestionController]: Failed to save the data list because of error: ${Json.stringify(response)}")
+            logger.error(
+              s"[controllers.ingestion.IngestionController]: Failed to save the data list because of error: ${Json.stringify(response)}"
+            )
             InternalServerError(response)
         }
     }
+
 }

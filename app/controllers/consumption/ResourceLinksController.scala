@@ -28,21 +28,21 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class ResourceLinksController @Inject() (
-  cc: ControllerComponents,
-  listRetrievalService: ListRetrievalService
+    cc: ControllerComponents,
+    listRetrievalService: ListRetrievalService
 )(implicit ec: ExecutionContext)
     extends BackendController(cc)
     with Logging {
 
   def get: Action[AnyContent] =
-    Action.async {
-      _ =>
-        listRetrievalService.getResourceLinks.map {
-          case Some(resourceLinks) =>
-            Ok(Json.toJsObject(resourceLinks))
-          case None =>
-            logger.error("[controllers.consumption.ResourceLinksController]: Empty resource links list")
-            InternalServerError
-        }
+    Action.async { _ =>
+      listRetrievalService.getResourceLinks.map {
+        case Some(resourceLinks) =>
+          Ok(Json.toJsObject(resourceLinks))
+        case None =>
+          logger.error("[controllers.consumption.ResourceLinksController]: Empty resource links list")
+          InternalServerError
+      }
     }
+
 }

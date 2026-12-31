@@ -28,7 +28,7 @@ trait LogHeaders extends ActionFilter[Request] with ActionBuilder[Request, AnyCo
 
 @Singleton
 class LogHeadersImpl @Inject() (
-  parsers: BodyParsers.Default
+    parsers: BodyParsers.Default
 )(implicit val executionContext: ExecutionContext)
     extends LogHeaders
     with Logging {
@@ -44,9 +44,7 @@ class LogHeadersImpl @Inject() (
     )
 
     val headers = request.headers.headers
-      .filter {
-        case (header, _) => headersToLog.contains(header)
-      }
+      .filter { case (header, _) => headersToLog.contains(header) }
       .mkString(", ")
     logger.info(s"Headers: $headers")
     Future.successful(None)

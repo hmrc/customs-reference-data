@@ -22,27 +22,25 @@ import org.leadpony.justify.api.JsonValidationService
 import play.api.inject._
 
 class Module
-    extends SimpleModule(
-      (environment, configuration) => {
-        val jsonValidationService: JsonValidationService = JsonValidationService.newInstance()
+    extends SimpleModule((environment, configuration) => {
+      val jsonValidationService: JsonValidationService = JsonValidationService.newInstance()
 
-        /*
+      /*
           These modules are all bound eagerly so that the application will fail on application start
            if they are misconfigured or if key resources are not available
-         */
-        val eagerModules = Seq(
-          bind[CTCUP06Schema].toSelf,
-          bind[CTCUP08Schema].toSelf,
-          bind[ReferenceDataControllerParserConfig].toSelf
-        ).map(_.eagerly())
+       */
+      val eagerModules = Seq(
+        bind[CTCUP06Schema].toSelf,
+        bind[CTCUP08Schema].toSelf,
+        bind[ReferenceDataControllerParserConfig].toSelf
+      ).map(_.eagerly())
 
-        /*
+      /*
             Modules that don't need to be eagerly created
-         */
-        val regularModules = Seq(
-          bind[JsonValidationService].toInstance(jsonValidationService)
-        )
+       */
+      val regularModules = Seq(
+        bind[JsonValidationService].toInstance(jsonValidationService)
+      )
 
-        eagerModules ++ regularModules
-      }
-    )
+      eagerModules ++ regularModules
+    })

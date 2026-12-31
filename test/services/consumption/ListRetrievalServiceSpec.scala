@@ -33,7 +33,11 @@ import repositories.{ListRepository, VersionRepository}
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 
-class ListRetrievalServiceSpec extends SpecBase with ModelArbitraryInstances with BaseGenerators with ScalaCheckDrivenPropertyChecks {
+class ListRetrievalServiceSpec
+    extends SpecBase
+    with ModelArbitraryInstances
+    with BaseGenerators
+    with ScalaCheckDrivenPropertyChecks {
 
   private val mockListRepository    = mock[ListRepository]
   private val mockVersionRepository = mock[VersionRepository]
@@ -53,43 +57,40 @@ class ListRetrievalServiceSpec extends SpecBase with ModelArbitraryInstances wit
         service.getResourceLinks.futureValue must not be defined
       }
 
-      "return list of list names" in {
+      "return list of list names" in
+        forAll(listWithMaxLength[ListName](10)) { listNames =>
+          when(mockVersionRepository.getLatestListNames).thenReturn(Future.successful(listNames))
 
-        forAll(listWithMaxLength[ListName](10)) {
-          listNames =>
-            when(mockVersionRepository.getLatestListNames).thenReturn(Future.successful(listNames))
+          val service = new ListRetrievalService(mockListRepository, mockVersionRepository)
 
-            val service = new ListRetrievalService(mockListRepository, mockVersionRepository)
+          val resourceLinks: Seq[Map[String, JsObject]] = listNames.map { listName =>
+            Map(
+              listName.listName -> JsObject(
+                Seq("href" -> JsString("/customs-reference-data/lists/" + listName.listName))
+              )
+            )
+          }
 
-            val resourceLinks: Seq[Map[String, JsObject]] = listNames.map {
-              listName =>
-                Map(listName.listName -> JsObject(Seq("href" -> JsString("/customs-reference-data/lists/" + listName.listName))))
-            }
+          val links = Map(
+            "self" -> JsObject(Seq("href" -> JsString("/customs-reference-data/lists")))
+          ) ++ resourceLinks.flatten
 
-            val links = Map(
-              "self" -> JsObject(Seq("href" -> JsString("/customs-reference-data/lists")))
-            ) ++ resourceLinks.flatten
-
-            service.getResourceLinks.futureValue.value mustEqual ResourceLinks(_links = links)
+          service.getResourceLinks.futureValue.value mustEqual ResourceLinks(_links = links)
         }
-      }
     }
   }
 
   "getLatestVersion" - {
 
-    "must return VersionInformation when given the latest version information" in {
+    "must return VersionInformation when given the latest version information" in
+      forAll(arbitrary[VersionInformation]) { versionInformation =>
+        when(mockVersionRepository.getLatest(any())).thenReturn(Future.successful(Some(versionInformation)))
 
-      forAll(arbitrary[VersionInformation]) {
-        versionInformation =>
-          when(mockVersionRepository.getLatest(any())).thenReturn(Future.successful(Some(versionInformation)))
+        val service = new ListRetrievalService(mockListRepository, mockVersionRepository)
+        val result  = service.getLatestVersion(versionInformation.listNames.head)
 
-          val service = new ListRetrievalService(mockListRepository, mockVersionRepository)
-          val result  = service.getLatestVersion(versionInformation.listNames.head)
-
-          result.futureValue.value mustEqual versionInformation
+        result.futureValue.value mustEqual versionInformation
       }
-    }
 
     "must return None when no version information is found" in {
 
@@ -112,9 +113,8 @@ class ListRetrievalServiceSpec extends SpecBase with ModelArbitraryInstances wit
       val referenceDataList          = arbitrary[ReferenceDataList].sample.value
       val version                    = arbitrary[VersionInformation].sample.value
 
-      val source: Source[JsObject, NotUsed] = Source(1 to 4).map(
-        _ => Json.obj("index" -> "value", "data" -> Json.obj("filter" -> "me"))
-      )
+      val source: Source[JsObject, NotUsed] =
+        Source(1 to 4).map(_ => Json.obj("index" -> "value", "data" -> Json.obj("filter" -> "me")))
 
       val sourceElement        = Json.obj("filter" -> "me")
       val expectedSourceValues = scala.collection.immutable.Seq.fill(4)(sourceElement)
@@ -131,4 +131,5 @@ class ListRetrievalServiceSpec extends SpecBase with ModelArbitraryInstances wit
         .expectNextN(expectedSourceValues)
     }
   }
+
 }

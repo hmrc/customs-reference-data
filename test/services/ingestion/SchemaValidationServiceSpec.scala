@@ -22,7 +22,7 @@ import org.leadpony.justify.api.JsonValidationService
 import org.scalatest.EitherValues
 import play.api.Environment
 import play.api.Mode.Test
-import play.api.inject.{bind, SimpleModule}
+import play.api.inject.{SimpleModule, bind}
 import play.api.libs.json.Json
 
 import java.io.File
@@ -66,6 +66,7 @@ class SchemaValidationServiceSpec extends SpecBase with EitherValues {
       service.validate(testJsonSchemaProvider.getSchema, json).left.value mustBe a[SchemaValidationError]
     }
   }
+
 }
 
 class TestJsonSchemaProvider extends JsonSchemaProvider {
@@ -81,7 +82,4 @@ class TestJsonSchemaProvider extends JsonSchemaProvider {
   override val path: String = "test.schema.json"
 }
 
-class TestModule
-    extends SimpleModule(
-      (_, _) => Seq(bind[TestJsonSchemaProvider].toSelf.eagerly())
-    )
+class TestModule extends SimpleModule((_, _) => Seq(bind[TestJsonSchemaProvider].toSelf.eagerly()))

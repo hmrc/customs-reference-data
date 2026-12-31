@@ -29,15 +29,13 @@ case class MessageInformation(messageId: String, snapshotDate: LocalDate)
 object MessageInformation {
 
   implicit val oWritesMessageInformation: OWrites[MessageInformation] =
-    (
-      (__ \ "messageID").write[String] and
-        (__ \ "snapshotDate").write(MongoJavatimeFormats.localDateWrites)
-    )(
-      m => Tuple.fromProductTyped(m)
-    )
+    (__ \ "messageID")
+      .write[String]
+      .and((__ \ "snapshotDate").write(MongoJavatimeFormats.localDateWrites))(m => Tuple.fromProductTyped(m))
 
   implicit val reads: Reads[MessageInformation] =
-    ((__ \ "messageID").read[String] and
-      (__ \ "snapshotDate").read(MongoJavatimeFormats.localDateReads))(MessageInformation(_, _))
+    (__ \ "messageID")
+      .read[String]
+      .and((__ \ "snapshotDate").read(MongoJavatimeFormats.localDateReads))(MessageInformation(_, _))
 
 }

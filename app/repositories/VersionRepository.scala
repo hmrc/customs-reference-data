@@ -33,8 +33,8 @@ import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class VersionRepository @Inject() (
-  mongoComponent: MongoComponent,
-  config: AppConfig
+    mongoComponent: MongoComponent,
+    config: AppConfig
 )(implicit ec: ExecutionContext)
     extends PlayMongoRepository[VersionInformation](
       mongoComponent = mongoComponent,
@@ -47,11 +47,11 @@ class VersionRepository @Inject() (
   override lazy val requiresTtlIndex: Boolean = false
 
   def save(
-    versionId: VersionId,
-    messageInformation: MessageInformation,
-    feed: ApiDataSource,
-    listNames: Seq[ListName],
-    createdOn: Instant
+      versionId: VersionId,
+      messageInformation: MessageInformation,
+      feed: ApiDataSource,
+      listNames: Seq[ListName],
+      createdOn: Instant
   ): Future[Either[ErrorDetails, Unit]] = {
     val versionInformation = VersionInformation(messageInformation, versionId, createdOn, feed, listNames)
 
@@ -103,6 +103,7 @@ class VersionRepository @Inject() (
         case false => Left(MongoError(s"Failed to remove versions with version ID ${versionIds.mkString(", ")}"))
       }
   }
+
 }
 
 object VersionRepository {
@@ -130,4 +131,5 @@ object VersionRepository {
 
     Seq(listNameAndDateCompoundIndex, sourceAndDateCompoundIndex, versionIdIndex)
   }
+
 }

@@ -24,8 +24,8 @@ import javax.inject.Singleton
 
 @Singleton
 class CTCUP06Schema @Inject() (
-  override val env: Environment,
-  override val jsonValidationService: JsonValidationService
+    override val env: Environment,
+    override val jsonValidationService: JsonValidationService
 ) extends JsonSchemaProvider {
 
   override val path: String = "schemas/CTCUP06.schema.json"

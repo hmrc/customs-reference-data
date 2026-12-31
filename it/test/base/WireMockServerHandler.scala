@@ -45,4 +45,5 @@ trait WireMockServerHandler extends BeforeAndAfterAll with BeforeAndAfterEach {
 
   def equalToJson[T](t: T)(implicit writes: Writes[T]): StringValuePattern =
     WireMock.equalToJson(Json.stringify(Json.toJson(t)))
+
 }

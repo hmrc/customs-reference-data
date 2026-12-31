@@ -32,33 +32,32 @@ import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class ListRetrievalController @Inject() (
-  cc: ControllerComponents,
-  versionedAction: VersionedAction,
-  listRetrievalService: ListRetrievalService,
-  crdlConnector: CrdlCacheConnector
+    cc: ControllerComponents,
+    versionedAction: VersionedAction,
+    listRetrievalService: ListRetrievalService,
+    crdlConnector: CrdlCacheConnector
 )(implicit ec: ExecutionContext)
     extends BackendController(cc)
     with Logging {
 
   def get(codeList: CodeList, filter: Option[FilterParams]): Action[AnyContent] =
-    versionedAction.async {
-      implicit request =>
-        request.phase match {
-          case Phase5 =>
-            Future.successful {
-              listRetrievalService.get(codeList, filter) match {
-                case Success(json) =>
-                  Ok(Json.obj("data" -> json))
-                case Failure(exception) =>
-                  logger.error(exception.getMessage)
-                  NotFound
-              }
+    versionedAction.async { implicit request =>
+      request.phase match {
+        case Phase5 =>
+          Future.successful {
+            listRetrievalService.get(codeList, filter) match {
+              case Success(json) =>
+                Ok(Json.obj("data" -> json))
+              case Failure(exception) =>
+                logger.error(exception.getMessage)
+                NotFound
             }
-          case Phase6 =>
-            crdlConnector.get(codeList, filter.getOrElse(FilterParams())).map {
-              source => Ok.sendEntity(HttpEntity.Streamed(source, None, Some("application/json")))
-            }
-        }
+          }
+        case Phase6 =>
+          crdlConnector.get(codeList, filter.getOrElse(FilterParams())).map { source =>
+            Ok.sendEntity(HttpEntity.Streamed(source, None, Some("application/json")))
+          }
+      }
     }
 
 }

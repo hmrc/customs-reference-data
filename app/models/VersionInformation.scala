@@ -26,34 +26,28 @@ import uk.gov.hmrc.mongo.play.json.formats.MongoJavatimeFormats
 import java.time.Instant
 
 case class VersionInformation(
-  messageInformation: MessageInformation,
-  versionId: VersionId,
-  createdOn: Instant,
-  source: ApiDataSource,
-  listNames: Seq[ListName]
+    messageInformation: MessageInformation,
+    versionId: VersionId,
+    createdOn: Instant,
+    source: ApiDataSource,
+    listNames: Seq[ListName]
 )
 
 object VersionInformation {
 
   implicit val writes: OWrites[VersionInformation] =
-    (
-      __.write[MessageInformation] and
-        __.write[VersionId] and
-        (__ \ "createdOn").write(MongoJavatimeFormats.instantWrites) and
-        (__ \ "source").write[ApiDataSource] and
-        (__ \ "listNames").write[Seq[ListName]]
-    )(
-      v => Tuple.fromProductTyped(v)
-    )
+    __.write[MessageInformation]
+      .and(__.write[VersionId])
+      .and((__ \ "createdOn").write(MongoJavatimeFormats.instantWrites))
+      .and((__ \ "source").write[ApiDataSource])
+      .and((__ \ "listNames").write[Seq[ListName]])(v => Tuple.fromProductTyped(v))
 
   implicit val readers: Reads[VersionInformation] =
-    (
-      __.read[MessageInformation] and
-        __.read[VersionId] and
-        (__ \ "createdOn").read(MongoJavatimeFormats.instantReads) and
-        (__ \ "source").read[ApiDataSource] and
-        (__ \ "listNames").read[Seq[ListName]]
-    )(VersionInformation.apply)
+    __.read[MessageInformation]
+      .and(__.read[VersionId])
+      .and((__ \ "createdOn").read(MongoJavatimeFormats.instantReads))
+      .and((__ \ "source").read[ApiDataSource])
+      .and((__ \ "listNames").read[Seq[ListName]])(VersionInformation.apply)
 
   implicit val format: Format[VersionInformation] = Format(readers, writes)
 }

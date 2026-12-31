@@ -32,8 +32,11 @@ trait ConsumptionHelper {
 
   val defaultListName: ListName = ListName("AdditionalInformation")
 
-  val firstDefaultDataItem: JsObject  = Json.obj("state" -> "default", "activeFrom" -> "2015-12-12", "code" -> "CS", "description" -> Json.arr())
-  val secondDefaultDataItem: JsObject = Json.obj("state" -> "default", "activeFrom" -> "2015-12-12", "code" -> "DE", "description" -> Json.arr())
+  val firstDefaultDataItem: JsObject =
+    Json.obj("state" -> "default", "activeFrom" -> "2015-12-12", "code" -> "CS", "description" -> Json.arr())
+
+  val secondDefaultDataItem: JsObject =
+    Json.obj("state" -> "default", "activeFrom" -> "2015-12-12", "code" -> "DE", "description" -> Json.arr())
 
   val defaultData: Seq[JsObject] = Seq(firstDefaultDataItem, secondDefaultDataItem)
 
@@ -54,4 +57,5 @@ trait ConsumptionHelper {
         getListItem(versionId, secondDefaultDataItem)
       )
     )
+
 }

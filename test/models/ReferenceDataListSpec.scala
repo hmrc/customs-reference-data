@@ -23,16 +23,18 @@ import org.scalatest.OptionValues
 import org.scalatestplus.scalacheck.ScalaCheckDrivenPropertyChecks
 import play.api.libs.json.Json
 
-class ReferenceDataListSpec extends SpecBase with ScalaCheckDrivenPropertyChecks with ModelArbitraryInstances with OptionValues {
+class ReferenceDataListSpec
+    extends SpecBase
+    with ScalaCheckDrivenPropertyChecks
+    with ModelArbitraryInstances
+    with OptionValues {
 
   "ReferenceDataList" - {
 
-    "must serialise and deserialise" in {
-      forAll(arbitrary[ReferenceDataList]) {
-        referenceDataList =>
-          Json.toJsObject(referenceDataList).validate[ReferenceDataList].get mustEqual referenceDataList
+    "must serialise and deserialise" in
+      forAll(arbitrary[ReferenceDataList]) { referenceDataList =>
+        Json.toJsObject(referenceDataList).validate[ReferenceDataList].get mustEqual referenceDataList
       }
-    }
   }
 
 }

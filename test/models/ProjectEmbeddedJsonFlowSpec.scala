@@ -87,11 +87,10 @@ class ProjectEmbeddedJsonFlowSpec extends SpecBase {
       val listName = ListName("asdf")
 
       val source =
-        Source.fromIterator(
-          () =>
-            Seq(
-              Json.obj("field1" -> "value1")
-            ).iterator
+        Source.fromIterator(() =>
+          Seq(
+            Json.obj("field1" -> "value1")
+          ).iterator
         )
 
       source
@@ -105,11 +104,10 @@ class ProjectEmbeddedJsonFlowSpec extends SpecBase {
       val listName = ListName("asdf")
 
       val source =
-        Source.fromIterator(
-          () =>
-            Seq(
-              Json.obj("field1" -> "value1", "data" -> 1)
-            ).iterator
+        Source.fromIterator(() =>
+          Seq(
+            Json.obj("field1" -> "value1", "data" -> 1)
+          ).iterator
         )
 
       source
@@ -119,4 +117,5 @@ class ProjectEmbeddedJsonFlowSpec extends SpecBase {
         .expectError()
     }
   }
+
 }

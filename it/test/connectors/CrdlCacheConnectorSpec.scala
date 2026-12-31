@@ -17,7 +17,14 @@
 package connectors
 
 import base.{ItSpecBase, WireMockServerHandler}
-import com.github.tomakehurst.wiremock.client.WireMock.{equalTo, get, getRequestedFor, okJson, urlEqualTo, urlPathEqualTo}
+import com.github.tomakehurst.wiremock.client.WireMock.{
+  equalTo,
+  get,
+  getRequestedFor,
+  okJson,
+  urlEqualTo,
+  urlPathEqualTo
+}
 import models.CodeList.ColDataCodeList
 import models.{CodeList, FilterParams}
 import org.apache.pekko.stream.Materializer
@@ -42,7 +49,7 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
 
   private lazy val connector = app.injector.instanceOf[CrdlCacheConnector]
 
-  implicit private lazy val mat: Materializer = app.injector.instanceOf[Materializer]
+  private implicit lazy val mat: Materializer = app.injector.instanceOf[Materializer]
 
   "get" - {
 
@@ -55,7 +62,8 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
 
           val url = "/crdl-cache/lists/CL239?phase=P6&domain=NCTS&state=valid"
 
-          val json = Json.parse("""
+          val json = Json.parse(
+            """
               |[
               |  {
               |    "key": "00200",
@@ -79,7 +87,8 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
               |    }
               |  }
               |]
-              |""".stripMargin)
+              |""".stripMargin
+          )
 
           server.stubFor(
             get(urlEqualTo(url))
@@ -87,7 +96,8 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
               .willReturn(okJson(Json.stringify(json)))
           )
 
-          val result = connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
+          val result =
+            connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
 
           Json.parse(result.toArray) mustEqual json
         }
@@ -100,16 +110,16 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
           val url = "/crdl-cache/lists/CL239?keys=00200&phase=P6&domain=NCTS&state=valid"
 
           val json = Json.parse("""
-              |[
-              |  {
-              |    "key": "00200",
-              |    "value": "Several occurrences of documents and parties",
-              |    "properties": {
-              |      "state": "valid"
-              |    }
-              |  }
-              |]
-              |""".stripMargin)
+                                  |[
+                                  |  {
+                                  |    "key": "00200",
+                                  |    "value": "Several occurrences of documents and parties",
+                                  |    "properties": {
+                                  |      "state": "valid"
+                                  |    }
+                                  |  }
+                                  |]
+                                  |""".stripMargin)
 
           server.stubFor(
             get(urlEqualTo(url))
@@ -117,7 +127,8 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
               .willReturn(okJson(Json.stringify(json)))
           )
 
-          val result = connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
+          val result =
+            connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
 
           Json.parse(result.toArray) mustEqual json
         }
@@ -129,7 +140,8 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
 
           val url = "/crdl-cache/lists/CL239?keys=00200&keys=00700&phase=P6&domain=NCTS&state=valid"
 
-          val json = Json.parse("""
+          val json = Json.parse(
+            """
               |[
               |  {
               |    "key": "00200",
@@ -146,7 +158,8 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
               |    }
               |  }
               |]
-              |""".stripMargin)
+              |""".stripMargin
+          )
 
           server.stubFor(
             get(urlEqualTo(url))
@@ -154,7 +167,8 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
               .willReturn(okJson(Json.stringify(json)))
           )
 
-          val result = connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
+          val result =
+            connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
 
           Json.parse(result.toArray) mustEqual json
         }
@@ -166,7 +180,8 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
 
           val url = "/crdl-cache/lists/CL239?phase=P6&domain=NCTS&state=valid"
 
-          val json = Json.parse("""
+          val json = Json.parse(
+            """
               |[
               |  {
               |    "key": "00200",
@@ -185,7 +200,8 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
               |    "domain": "NCTS"
               |  }
               |]
-              |""".stripMargin)
+              |""".stripMargin
+          )
 
           server.stubFor(
             get(urlEqualTo(url))
@@ -193,7 +209,8 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
               .willReturn(okJson(Json.stringify(json)))
           )
 
-          val result = connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
+          val result =
+            connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
 
           server.verify(
             getRequestedFor(urlPathEqualTo("/crdl-cache/lists/CL239"))
@@ -215,64 +232,64 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
           val url = "/crdl-cache/offices?phase=P6&domain=NCTS"
 
           val json = Json.parse("""
-              |[
-              |  {
-              |    "languageCode": "EN",
-              |    "customsOfficeLsd": {
-              |      "customsOfficeUsualName": "CUSTOMS OFFICE SANT JULIÀ DE LÒRIA"
-              |    },
-              |    "phoneNumber": "+ (376) 84 1090",
-              |    "referenceNumber": "AD000001",
-              |    "countryCode": "AD",
-              |    "customsOfficeTimetable": {
-              |      "customsOfficeTimetableLine": [
-              |        {
-              |          "customsOfficeRoleTrafficCompetence": [
-              |            {
-              |              "roleName": "AUT"
-              |            },
-              |            {
-              |              "roleName": "DEP"
-              |            },
-              |            {
-              |              "roleName": "DES"
-              |            },
-              |            {
-              |              "roleName": "TRA"
-              |            }
-              |          ]
-              |        }
-              |      ]
-              |    }
-              |  },
-              |  {
-              |    "languageCode": "EN",
-              |    "customsOfficeLsd": {
-              |      "customsOfficeUsualName": "DCNJ PORTA"
-              |    },
-              |    "phoneNumber": "+ (376) 755125",
-              |    "referenceNumber": "AD000002",
-              |    "countryCode": "AD",
-              |    "customsOfficeTimetable": {
-              |      "customsOfficeTimetableLine": [
-              |        {
-              |          "customsOfficeRoleTrafficCompetence": [
-              |            {
-              |              "roleName": "DEP"
-              |            },
-              |            {
-              |              "roleName": "DES"
-              |            },
-              |            {
-              |              "roleName": "TRA"
-              |            }
-              |          ]
-              |        }
-              |      ]
-              |    }
-              |  }
-              |]
-              |""".stripMargin)
+                                  |[
+                                  |  {
+                                  |    "languageCode": "EN",
+                                  |    "customsOfficeLsd": {
+                                  |      "customsOfficeUsualName": "CUSTOMS OFFICE SANT JULIÀ DE LÒRIA"
+                                  |    },
+                                  |    "phoneNumber": "+ (376) 84 1090",
+                                  |    "referenceNumber": "AD000001",
+                                  |    "countryCode": "AD",
+                                  |    "customsOfficeTimetable": {
+                                  |      "customsOfficeTimetableLine": [
+                                  |        {
+                                  |          "customsOfficeRoleTrafficCompetence": [
+                                  |            {
+                                  |              "roleName": "AUT"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "DEP"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "DES"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "TRA"
+                                  |            }
+                                  |          ]
+                                  |        }
+                                  |      ]
+                                  |    }
+                                  |  },
+                                  |  {
+                                  |    "languageCode": "EN",
+                                  |    "customsOfficeLsd": {
+                                  |      "customsOfficeUsualName": "DCNJ PORTA"
+                                  |    },
+                                  |    "phoneNumber": "+ (376) 755125",
+                                  |    "referenceNumber": "AD000002",
+                                  |    "countryCode": "AD",
+                                  |    "customsOfficeTimetable": {
+                                  |      "customsOfficeTimetableLine": [
+                                  |        {
+                                  |          "customsOfficeRoleTrafficCompetence": [
+                                  |            {
+                                  |              "roleName": "DEP"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "DES"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "TRA"
+                                  |            }
+                                  |          ]
+                                  |        }
+                                  |      ]
+                                  |    }
+                                  |  }
+                                  |]
+                                  |""".stripMargin)
 
           server.stubFor(
             get(urlEqualTo(url))
@@ -280,7 +297,8 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
               .willReturn(okJson(Json.stringify(json)))
           )
 
-          val result = connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
+          val result =
+            connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
 
           Json.parse(result.toArray) mustEqual json
         }
@@ -291,38 +309,38 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
           val url = "/crdl-cache/offices?referenceNumber=AD000001&phase=P6&domain=NCTS"
 
           val json = Json.parse("""
-              |[
-              |  {
-              |    "languageCode": "EN",
-              |    "customsOfficeLsd": {
-              |      "customsOfficeUsualName": "CUSTOMS OFFICE SANT JULIÀ DE LÒRIA"
-              |    },
-              |    "phoneNumber": "+ (376) 84 1090",
-              |    "referenceNumber": "AD000001",
-              |    "countryCode": "AD",
-              |    "customsOfficeTimetable": {
-              |      "customsOfficeTimetableLine": [
-              |        {
-              |          "customsOfficeRoleTrafficCompetence": [
-              |            {
-              |              "roleName": "AUT"
-              |            },
-              |            {
-              |              "roleName": "DEP"
-              |            },
-              |            {
-              |              "roleName": "DES"
-              |            },
-              |            {
-              |              "roleName": "TRA"
-              |            }
-              |          ]
-              |        }
-              |      ]
-              |    }
-              |  }
-              |]
-              |""".stripMargin)
+                                  |[
+                                  |  {
+                                  |    "languageCode": "EN",
+                                  |    "customsOfficeLsd": {
+                                  |      "customsOfficeUsualName": "CUSTOMS OFFICE SANT JULIÀ DE LÒRIA"
+                                  |    },
+                                  |    "phoneNumber": "+ (376) 84 1090",
+                                  |    "referenceNumber": "AD000001",
+                                  |    "countryCode": "AD",
+                                  |    "customsOfficeTimetable": {
+                                  |      "customsOfficeTimetableLine": [
+                                  |        {
+                                  |          "customsOfficeRoleTrafficCompetence": [
+                                  |            {
+                                  |              "roleName": "AUT"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "DEP"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "DES"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "TRA"
+                                  |            }
+                                  |          ]
+                                  |        }
+                                  |      ]
+                                  |    }
+                                  |  }
+                                  |]
+                                  |""".stripMargin)
 
           server.stubFor(
             get(urlEqualTo(url))
@@ -330,7 +348,8 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
               .willReturn(okJson(Json.stringify(json)))
           )
 
-          val result = connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
+          val result =
+            connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
 
           Json.parse(result.toArray) mustEqual json
         }
@@ -341,64 +360,64 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
           val url = "/crdl-cache/offices?referenceNumber=AD000001&referenceNumber=AD000002&phase=P6&domain=NCTS"
 
           val json = Json.parse("""
-              |[
-              |  {
-              |    "languageCode": "EN",
-              |    "customsOfficeLsd": {
-              |      "customsOfficeUsualName": "CUSTOMS OFFICE SANT JULIÀ DE LÒRIA"
-              |    },
-              |    "phoneNumber": "+ (376) 84 1090",
-              |    "referenceNumber": "AD000001",
-              |    "countryCode": "AD",
-              |    "customsOfficeTimetable": {
-              |      "customsOfficeTimetableLine": [
-              |        {
-              |          "customsOfficeRoleTrafficCompetence": [
-              |            {
-              |              "roleName": "AUT"
-              |            },
-              |            {
-              |              "roleName": "DEP"
-              |            },
-              |            {
-              |              "roleName": "DES"
-              |            },
-              |            {
-              |              "roleName": "TRA"
-              |            }
-              |          ]
-              |        }
-              |      ]
-              |    }
-              |  },
-              |  {
-              |    "languageCode": "EN",
-              |    "customsOfficeLsd": {
-              |      "customsOfficeUsualName": "DCNJ PORTA"
-              |    },
-              |    "phoneNumber": "+ (376) 755125",
-              |    "referenceNumber": "AD000002",
-              |    "countryCode": "AD",
-              |    "customsOfficeTimetable": {
-              |      "customsOfficeTimetableLine": [
-              |        {
-              |          "customsOfficeRoleTrafficCompetence": [
-              |            {
-              |              "roleName": "DEP"
-              |            },
-              |            {
-              |              "roleName": "DES"
-              |            },
-              |            {
-              |              "roleName": "TRA"
-              |            }
-              |          ]
-              |        }
-              |      ]
-              |    }
-              |  }
-              |]
-              |""".stripMargin)
+                                  |[
+                                  |  {
+                                  |    "languageCode": "EN",
+                                  |    "customsOfficeLsd": {
+                                  |      "customsOfficeUsualName": "CUSTOMS OFFICE SANT JULIÀ DE LÒRIA"
+                                  |    },
+                                  |    "phoneNumber": "+ (376) 84 1090",
+                                  |    "referenceNumber": "AD000001",
+                                  |    "countryCode": "AD",
+                                  |    "customsOfficeTimetable": {
+                                  |      "customsOfficeTimetableLine": [
+                                  |        {
+                                  |          "customsOfficeRoleTrafficCompetence": [
+                                  |            {
+                                  |              "roleName": "AUT"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "DEP"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "DES"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "TRA"
+                                  |            }
+                                  |          ]
+                                  |        }
+                                  |      ]
+                                  |    }
+                                  |  },
+                                  |  {
+                                  |    "languageCode": "EN",
+                                  |    "customsOfficeLsd": {
+                                  |      "customsOfficeUsualName": "DCNJ PORTA"
+                                  |    },
+                                  |    "phoneNumber": "+ (376) 755125",
+                                  |    "referenceNumber": "AD000002",
+                                  |    "countryCode": "AD",
+                                  |    "customsOfficeTimetable": {
+                                  |      "customsOfficeTimetableLine": [
+                                  |        {
+                                  |          "customsOfficeRoleTrafficCompetence": [
+                                  |            {
+                                  |              "roleName": "DEP"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "DES"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "TRA"
+                                  |            }
+                                  |          ]
+                                  |        }
+                                  |      ]
+                                  |    }
+                                  |  }
+                                  |]
+                                  |""".stripMargin)
 
           server.stubFor(
             get(urlEqualTo(url))
@@ -406,7 +425,8 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
               .willReturn(okJson(Json.stringify(json)))
           )
 
-          val result = connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
+          val result =
+            connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
 
           Json.parse(result.toArray) mustEqual json
         }
@@ -417,68 +437,68 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
           val url = "/crdl-cache/offices?phase=P6&domain=NCTS"
 
           val json = Json.parse("""
-              |[
-              |  {
-              |    "languageCode": "EN",
-              |    "customsOfficeLsd": {
-              |      "customsOfficeUsualName": "CUSTOMS OFFICE SANT JULIÀ DE LÒRIA"
-              |    },
-              |    "phoneNumber": "+ (376) 84 1090",
-              |    "referenceNumber": "AD000001",
-              |    "countryCode": "AD",
-              |    "customsOfficeTimetable": {
-              |      "customsOfficeTimetableLine": [
-              |        {
-              |          "customsOfficeRoleTrafficCompetence": [
-              |            {
-              |              "roleName": "AUT"
-              |            },
-              |            {
-              |              "roleName": "DEP"
-              |            },
-              |            {
-              |              "roleName": "DES"
-              |            },
-              |            {
-              |              "roleName": "TRA"
-              |            }
-              |          ]
-              |        }
-              |      ]
-              |    },
-              |    "phase": "P6",
-              |    "domain": "NCTS"
-              |  },
-              |  {
-              |    "languageCode": "EN",
-              |    "customsOfficeLsd": {
-              |      "customsOfficeUsualName": "DCNJ PORTA"
-              |    },
-              |    "phoneNumber": "+ (376) 755125",
-              |    "referenceNumber": "AD000002",
-              |    "countryCode": "AD",
-              |    "customsOfficeTimetable": {
-              |      "customsOfficeTimetableLine": [
-              |        {
-              |          "customsOfficeRoleTrafficCompetence": [
-              |            {
-              |              "roleName": "DEP"
-              |            },
-              |            {
-              |              "roleName": "DES"
-              |            },
-              |            {
-              |              "roleName": "TRA"
-              |            }
-              |          ]
-              |        }
-              |      ]
-              |    },
-              |    "phase": "P6",
-              |    "domain": "NCTS"
-              |  }
-              |]
-              |""".stripMargin)
+                                  |[
+                                  |  {
+                                  |    "languageCode": "EN",
+                                  |    "customsOfficeLsd": {
+                                  |      "customsOfficeUsualName": "CUSTOMS OFFICE SANT JULIÀ DE LÒRIA"
+                                  |    },
+                                  |    "phoneNumber": "+ (376) 84 1090",
+                                  |    "referenceNumber": "AD000001",
+                                  |    "countryCode": "AD",
+                                  |    "customsOfficeTimetable": {
+                                  |      "customsOfficeTimetableLine": [
+                                  |        {
+                                  |          "customsOfficeRoleTrafficCompetence": [
+                                  |            {
+                                  |              "roleName": "AUT"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "DEP"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "DES"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "TRA"
+                                  |            }
+                                  |          ]
+                                  |        }
+                                  |      ]
+                                  |    },
+                                  |    "phase": "P6",
+                                  |    "domain": "NCTS"
+                                  |  },
+                                  |  {
+                                  |    "languageCode": "EN",
+                                  |    "customsOfficeLsd": {
+                                  |      "customsOfficeUsualName": "DCNJ PORTA"
+                                  |    },
+                                  |    "phoneNumber": "+ (376) 755125",
+                                  |    "referenceNumber": "AD000002",
+                                  |    "countryCode": "AD",
+                                  |    "customsOfficeTimetable": {
+                                  |      "customsOfficeTimetableLine": [
+                                  |        {
+                                  |          "customsOfficeRoleTrafficCompetence": [
+                                  |            {
+                                  |              "roleName": "DEP"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "DES"
+                                  |            },
+                                  |            {
+                                  |              "roleName": "TRA"
+                                  |            }
+                                  |          ]
+                                  |        }
+                                  |      ]
+                                  |    },
+                                  |    "phase": "P6",
+                                  |    "domain": "NCTS"
+                                  |  }
+                                  |]
+                                  |""".stripMargin)
 
           server.stubFor(
             get(urlEqualTo(url))
@@ -486,7 +506,8 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
               .willReturn(okJson(Json.stringify(json)))
           )
 
-          val result = connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
+          val result =
+            connector.get(codeList, filterParams).futureValue.runWith(Sink.fold(ByteString.empty)(_ ++ _)).futureValue
 
           server.verify(
             getRequestedFor(urlPathEqualTo("/crdl-cache/offices"))
@@ -499,4 +520,5 @@ class CrdlCacheConnectorSpec extends ItSpecBase with GuiceOneServerPerSuite with
       }
     }
   }
+
 }
